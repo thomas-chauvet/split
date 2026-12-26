@@ -1,0 +1,75 @@
+# split
+
+A small static website that helps a couple living in Switzerland compare five ways of sharing household costs when incomes and working rates differ. It is available in English and French.
+
+Plain HTML, CSS and JavaScript modules: no framework, no build step, no dependency. The full brief is in [SPEC.md](SPEC.md).
+
+## Run locally
+
+ES modules need a local server:
+
+```sh
+python3 -m http.server 8000 --directory docs
+```
+
+Then open <http://localhost:8000/>.
+
+## Test
+
+With Node.js 22 or later:
+
+```sh
+npm test
+```
+
+- `tests/calc.test.js`: the reference cases T1 to T7, the invariants and the suggestion rules
+- `tests/state.test.js`: input validation, the full-time estimate and share links, including hostile ones
+- `tests/parity.test.js`: both pages have the same structure, fields, sources and figures, and use no storage or network API
+
+## Deploy
+
+1. Create a public GitHub repository named `split` and push to it. GitHub Free requires a public repository for Pages.
+2. In Settings, Pages, choose "Deploy from a branch", then `main` and `/docs`.
+3. Open `https://<owner>.github.io/split/` and test both languages and a share link.
+
+## Privacy
+
+- Everything is calculated in the browser. The site uses no cookie, browser storage, analytics or external request, and a content security policy enforces the last point.
+- Figures leave the page only in a share link that the user creates. They are in the URL fragment, which browsers do not send to the server. First names are never included.
+- After a link is opened, the figures are removed from the address bar. The browser's own history may still have recorded the link.
+- GitHub logs visitors' IP addresses for security purposes on GitHub Pages. The privacy text on the site says so.
+
+## Update content
+
+- **Static text** is in `docs/index.html` and `docs/fr/index.html`. Change both, keeping the same structure and ids.
+- **Text generated at runtime** is in `docs/assets/strings.js`, with the same keys in `en` and `fr`. Method names appear both there and in the pages.
+- **Defaults and ranges** are in `docs/assets/state.js`. The initial `value` attributes in the pages repeat the defaults.
+- **Legal and tax facts** carry a "Checked in …" date. Update it when you check the sources again.
+- French uses a non-breaking space before `:`, `;`, `?` and `!`.
+- If you add, remove or redefine a field, increase `LINK_VERSION` in `state.js`. Older links then show the example figures and a message.
+
+## Decisions
+
+Choices made where the brief left room:
+
+- **Share links must be complete.** A link with a missing or unreadable value is rejected as a whole, so shared figures never mix with example figures. Out-of-range values are clamped, and rates snap to the nearest 5 %.
+- **Switching language drops first names**, because it uses the same fragment as a share link.
+- **An estimate counts as edited after loading a link** when it differs from the value derived from income and working rate.
+- **The full-time estimate is limited to 100000**, the maximum of its field.
+- **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
+- **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
+- **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
+- **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
+- **A share link cannot be created while a field is invalid**, because it would not match what is on screen.
+- **All bars share one scale**, so lengths compare across methods.
+- **The status also highlights a column** in the marriage and cohabitation table.
+- **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
+- **No method is suggested when shared costs, or costs plus pension savings, exceed income.** This rule comes before the three in the brief.
+- **On narrow screens, the result of method 5 stays visible at the bottom of the form** and links to the full results.
+- **The pension gap and method 5 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
+- **The pension explanation adds two official sources**, S14 and S15.
+- **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero.
+
+### Known behaviour of the formulas
+
+When shared costs, or costs plus pension savings, exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, but the page then suggests no method.
