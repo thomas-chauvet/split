@@ -58,6 +58,7 @@ Choices made where the brief left room:
 - **The full-time estimate is limited to 100000**, the maximum of its field.
 - **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
 - **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
+- **Both partners always show the same settings.** The brief hid three of them at a working rate of 100 %. A note now says that they have no effect at that rate, and the print shows them as "not used".
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
 - **A share link cannot be created while a field is invalid**, because it would not match what is on screen.

@@ -68,9 +68,7 @@ const partnerOf = (key) => key.split('.')[0];
 
 /** Hidden fields have no effect, so their errors must not block the results. */
 function isVisible(key) {
-  if (key === 'perChild') return values.children > 0;
-  const [partner, name] = key.split('.');
-  return !PART_TIME_FIELDS.includes(name) || values[`${partner}.workRate`] < 100;
+  return key !== 'perChild' || values.children > 0;
 }
 
 const hasErrors = () => Object.keys(errors).some(isVisible);
@@ -307,6 +305,9 @@ function renderPrintDate() {
 /** Shows or hides fields, then renders results when every visible field is valid. */
 function update() {
   for (const node of form.querySelectorAll('[data-field]')) node.hidden = !isVisible(node.dataset.field);
+  for (const note of form.querySelectorAll('[data-full-rate]')) {
+    note.hidden = values[`${note.dataset.fullRate}.workRate`] < 100;
+  }
   for (const button of form.querySelectorAll('[data-recalculate]')) {
     const partner = button.dataset.recalculate;
     button.hidden = !edited[partner] || values[`${partner}.workRate`] === 0;

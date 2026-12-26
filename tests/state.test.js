@@ -35,7 +35,7 @@ test('invalid text is reported, never guessed', () => {
 test('full-time estimate', () => {
   assert.equal(estimateFullTime(3600, 60), 6000);
   assert.equal(estimateFullTime(5000, 70), 7140);
-  assert.equal(estimateFullTime(7000, 100), 7000);
+  assert.equal(estimateFullTime(7005, 100), 7005, 'no rounding at a full working rate');
   assert.equal(estimateFullTime(0, 0), null);
   assert.equal(estimateFullTime(90000, 50), 100000, 'limited to the field maximum');
 });
@@ -44,6 +44,8 @@ test('an estimate that differs from the derived value counts as edited', () => {
   assert.equal(estimateIsEdited(DEFAULTS, 'b'), false);
   assert.equal(estimateIsEdited({ ...DEFAULTS, 'b.fullTimeIncome': 5500 }, 'b'), true);
   assert.equal(estimateIsEdited({ ...DEFAULTS, 'b.workRate': 0 }, 'b'), true);
+  assert.equal(estimateIsEdited(DEFAULTS, 'a'), false);
+  assert.equal(estimateIsEdited({ ...DEFAULTS, 'a.fullTimeIncome': 6500 }, 'a'), true, 'also at a full working rate');
 });
 
 test('share link round trip restores every value', () => {

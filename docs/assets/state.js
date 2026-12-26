@@ -47,9 +47,10 @@ export function parseField(key, text) {
   return { value };
 }
 
-/** Full-time income implied by the working rate, to the nearest 10. Null at a rate of 0 %. */
+/** Full-time income implied by the working rate, to the nearest 10 below 100 %. Null at a rate of 0 %. */
 export function estimateFullTime(income, workRate) {
   if (!(workRate > 0)) return null;
+  if (workRate === 100) return income;
   const estimate = Math.round(income / (workRate / 100) / 10) * 10;
   return Math.min(estimate, FIELDS['a.fullTimeIncome'].max);
 }
@@ -57,8 +58,7 @@ export function estimateFullTime(income, workRate) {
 /** Whether the stored full-time income must be the user's own figure. */
 export function estimateIsEdited(values, partner) {
   const derived = estimateFullTime(values[`${partner}.income`], values[`${partner}.workRate`]);
-  // At 100 % the field is hidden and has no effect, so any difference is irrelevant.
-  return values[`${partner}.workRate`] < 100 && values[`${partner}.fullTimeIncome`] !== derived;
+  return values[`${partner}.fullTimeIncome`] !== derived;
 }
 
 /** Converts the flat field values to the input of simulate(). */

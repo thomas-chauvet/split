@@ -108,6 +108,8 @@ button:hover { text-decoration: underline; }
 #live-result:focus-visible { outline-color: #fff; outline-offset: -5px; }
 @media (max-width: 63.99rem) { html { scroll-padding-bottom: 5rem; } }
 
+p.full-rate-note { margin-top: 0.75rem; }
+
 /* Results */
 #results { margin-top: 2.5rem; min-width: 0; }
 .notice { padding: 0.75rem 1rem; border: 1px solid var(--ink); border-left-width: 5px; background: var(--surface); font-weight: 500; }
