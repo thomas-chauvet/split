@@ -47,28 +47,28 @@
         <summary><h3>Mode d'emploi du site</h3></summary>
         <p>Réunissez ces chiffres, saisissez-les dans le simulateur, puis choisissez le résultat qui vous paraît juste à tous les deux.</p>
         <h4>Les chiffres à réunir</h4>
-        <p>Tous les montants sont en CHF par mois. Divisez les montants annuels par 12. Les cases cochées ne sont pas enregistrées.</p>
-        <fieldset class="checklist">
-          <legend>Votre ménage</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Nombre d'enfants</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Charges communes hors enfants&nbsp;: logement, alimentation, vacances communes</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Frais par enfant, avec la garde et l'assurance de l'enfant, moins l'allocation familiale. Si vous avez plusieurs enfants, prenez la moyenne.</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Chaque partenaire</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Revenu après cotisations sociales et impôt. Si vous ne connaissez pas votre impôt, <a href="#tax-estimate">estimez-le</a>.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Taux de travail, à 5&nbsp;% près</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Seulement à temps partiel</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Revenu à 100&nbsp;% après impôt, si vous le connaissez. Sinon, le site l'estime.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Part consacrée au foyer&nbsp;: la part du temps libéré par le temps partiel qui va aux enfants et au ménage</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Perte de prévoyance, si vous n'êtes pas mariés. <a href="#pension">Voyez ce que c'est</a>, puis demandez les chiffres à la caisse de pension.</span></label>
-        </fieldset>
+        <p>Tous les montants sont en CHF par mois. Divisez les montants annuels par 12.</p>
+        <h5>Votre ménage</h5>
+        <ul>
+          <li>Nombre d'enfants</li>
+          <li>Charges communes hors enfants&nbsp;: logement, alimentation, vacances communes</li>
+          <li>Frais par enfant, avec la garde et l'assurance de l'enfant, moins l'allocation familiale. Si vous avez plusieurs enfants, prenez la moyenne.</li>
+        </ul>
+        <h5>Chaque partenaire</h5>
+        <ul>
+          <li>Revenu après cotisations sociales et impôt. Si vous ne connaissez pas votre impôt, <a href="#tax-estimate">estimez-le</a>.</li>
+          <li>Taux de travail, à 5&nbsp;% près</li>
+        </ul>
+        <h5>Seulement à temps partiel</h5>
+        <ul>
+          <li>Revenu à 100&nbsp;% après impôt, si vous le connaissez. Sinon, le site l'estime.</li>
+          <li>Part consacrée au foyer&nbsp;: la part du temps libéré par le temps partiel qui va aux enfants et au ménage</li>
+          <li>Perte de prévoyance, si vous n'êtes pas mariés. <a href="#pension">Voyez ce que c'est</a>, puis demandez les chiffres à la caisse de pension.</li>
+        </ul>
         <h4>Les étapes</h4>
         <ol>
           <li>Remplacez tous les chiffres de l'exemple par les vôtres. Commencez par le ménage, puis remplissez A et B, un partenaire chacun.</li>
-          <li>En cas de temps partiel, vérifiez le revenu à 100&nbsp;% et la part consacrée au foyer. Si vous ne connaissez pas la perte de prévoyance, indiquez 0 pour effacer le chiffre de l'exemple.</li>
+          <li>En cas de temps partiel, d'autres champs apparaissent. Vérifiez le revenu à 100&nbsp;% et la part consacrée au foyer. Si vous ne connaissez pas la perte de prévoyance, indiquez 0 pour effacer le chiffre de l'exemple.</li>
           <li>Si vous n'êtes pas mariés, décidez si vous cochez la case du 2e pilier au-dessus des résultats. Elle compte comme une charge commune la prévoyance perdue à cause du temps consacré au foyer.</li>
           <li>Comparez ce que chacun paie et ce qui lui reste. Ouvrez un calcul pour voir chaque étape.</li>
           <li>Choisissez une méthode ensemble. <a href="#methods">Voyez dans quels cas chacune convient</a>.</li>
@@ -152,7 +152,6 @@
               </div>
               <p class="error" id="a-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="a">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les réglages ci-dessous pour cette personne ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
             <div class="field" data-field="a.fullTimeIncome">
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>&nbsp;: revenu estimé à 100&nbsp;% après impôt</label>
               <div class="control money">
@@ -230,7 +229,6 @@
               </div>
               <p class="error" id="b-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="b">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les réglages ci-dessous pour cette personne ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
             <div class="field" data-field="b.fullTimeIncome">
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>&nbsp;: revenu estimé à 100&nbsp;% après impôt</label>
               <div class="control money">

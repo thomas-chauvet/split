@@ -108,7 +108,6 @@ button:hover { text-decoration: underline; }
 #live-result:focus-visible { outline-color: #fff; outline-offset: -5px; }
 @media (max-width: 63.99rem) { html { scroll-padding-bottom: 5rem; } }
 
-p.full-rate-note { margin-top: 0.75rem; }
 
 /* Results */
 #pension-choice, #pension-married { margin-bottom: 1rem; }
@@ -205,10 +204,8 @@ main > section ol.steps { max-width: 44rem; padding: 0; list-style: none; }
 #how-to { margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
 #how-to h4 { margin-top: 1.25rem; }
 #how-to h4 + :is(p, ol) { margin-top: 0.4rem; }
+#how-to h5 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
 #how-to ol { max-width: 44rem; }
-.checklist { max-width: 44rem; padding-bottom: 0.5rem; }
-.checklist label { display: flex; align-items: flex-start; gap: 0.6rem; min-height: 2.75rem; padding: 0.6rem 0; }
-.checklist input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; accent-color: var(--ink); }
 
 /* Tables: one block per row on phones, regular table on wider screens. */
 table { width: 100%; border-collapse: collapse; }

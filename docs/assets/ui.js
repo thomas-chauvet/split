@@ -76,7 +76,9 @@ const partnerOf = (key) => key.split('.')[0];
 
 /** Hidden fields have no effect, so their errors must not block the results. */
 function isVisible(key) {
-  if (key.endsWith('.pensionGap')) return values.status === 'cohabiting';
+  const [partner, name] = key.split('.');
+  if (PART_TIME_FIELDS.includes(name) && values[`${partner}.workRate`] === 100) return false;
+  if (name === 'pensionGap') return values.status === 'cohabiting';
   return key !== 'perChild' || values.children > 0;
 }
 
@@ -345,9 +347,6 @@ function update() {
   for (const node of form.querySelectorAll('[data-field]')) node.hidden = !isVisible(node.dataset.field);
   byId('pension-choice').hidden = values.status === 'married';
   byId('pension-married').hidden = values.status !== 'married';
-  for (const note of form.querySelectorAll('[data-full-rate]')) {
-    note.hidden = values[`${note.dataset.fullRate}.workRate`] < 100;
-  }
   for (const button of form.querySelectorAll('[data-recalculate]')) {
     const partner = button.dataset.recalculate;
     button.hidden = !edited[partner] || values[`${partner}.workRate`] === 0;

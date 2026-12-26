@@ -47,28 +47,28 @@
         <summary><h3>How to use this site</h3></summary>
         <p>Gather these numbers, enter them in the simulator, then choose the result you both find fair.</p>
         <h4>Numbers you need</h4>
-        <p>All amounts are in CHF per month. Divide yearly amounts by 12. Ticks are not saved.</p>
-        <fieldset class="checklist">
-          <legend>Your household</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Number of children</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Shared costs without the children: housing, food, shared holidays</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Costs per child, including childcare and the child's insurance, minus the family allowance. With several children, use the average.</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Each partner</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Income after social contributions and tax. If you do not know your tax, <a href="#tax-estimate">estimate it</a>.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Working rate, to the nearest 5&nbsp;%</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Only for part-time work</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Full-time income after tax, if you know it. Otherwise the site estimates it.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Home share: how much of the time freed by part-time work goes to children and housework</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Pension gap, if you are not married. <a href="#pension">See what it is</a>, then ask the pension fund for the figures.</span></label>
-        </fieldset>
+        <p>All amounts are in CHF per month. Divide yearly amounts by 12.</p>
+        <h5>Your household</h5>
+        <ul>
+          <li>Number of children</li>
+          <li>Shared costs without the children: housing, food, shared holidays</li>
+          <li>Costs per child, including childcare and the child's insurance, minus the family allowance. With several children, use the average.</li>
+        </ul>
+        <h5>Each partner</h5>
+        <ul>
+          <li>Income after social contributions and tax. If you do not know your tax, <a href="#tax-estimate">estimate it</a>.</li>
+          <li>Working rate, to the nearest 5&nbsp;%</li>
+        </ul>
+        <h5>Only for part-time work</h5>
+        <ul>
+          <li>Full-time income after tax, if you know it. Otherwise the site estimates it.</li>
+          <li>Home share: how much of the time freed by part-time work goes to children and housework</li>
+          <li>Pension gap, if you are not married. <a href="#pension">See what it is</a>, then ask the pension fund for the figures.</li>
+        </ul>
         <h4>Steps</h4>
         <ol>
           <li>Replace all the example figures with yours. Start with the household, then fill in A and B, one partner each.</li>
-          <li>For part-time work, check the full-time income and the home share. If you do not know the pension gap, enter 0 to remove the example figure.</li>
+          <li>For part-time work, more fields appear. Check the full-time income and the home share. If you do not know the pension gap, enter 0 to remove the example figure.</li>
           <li>If you are not married, decide whether to tick the 2nd pillar box above the results. It treats the pension lost to home time as a shared cost.</li>
           <li>Compare what each person pays and has left. Open a calculation to see every step.</li>
           <li>Choose a method together. <a href="#methods">See when each one fits</a>.</li>
@@ -152,7 +152,6 @@
               </div>
               <p class="error" id="a-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="a">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="a.fullTimeIncome">
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>: estimated full-time income after tax</label>
               <div class="control money">
@@ -230,7 +229,6 @@
               </div>
               <p class="error" id="b-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="b">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="b.fullTimeIncome">
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>: estimated full-time income after tax</label>
               <div class="control money">
