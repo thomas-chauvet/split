@@ -70,7 +70,7 @@ Choices made where the brief left room:
 - **The pension gap and method 5 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
 - **The pension explanation adds two official sources**, S13 and S14.
 - **The sources were checked in December 2026, and some content now differs from the brief.** The Geneva tax example and its source were removed, because Geneva's own page appears to contradict it. Later sources moved up one number, so S7 to S13 in the brief are S6 to S12 on the site. Child maintenance, child-raising credits and the cohabitation agreement were reworded to match their sources. The Civil Code link now goes to the official publication.
-- **Not confirmed against the full papers:** the separation rates of S2, the 71 % and the "with children" sample of S4, and the dropout rates of S1, which were found only in a secondary article.
+- **Figures that could not be confirmed were removed from the research table**, keeping the general findings: the separation rates and study design of S2, the 71 % and the "with children" sample of S4, and the dropout rates and "first marriages" sample of S1.
 - **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero.
 
 ### Known behaviour of the formulas
