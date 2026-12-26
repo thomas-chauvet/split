@@ -23,7 +23,7 @@ const CASES = {
   'one income': { ...partTime('b', 0, 0, 5000, 100, 500) },
   'costs exceed income': { household: 9000, children: 3 },
   'full-time income below income': partTime('b', 3600, 60, 3000, 100, 400),
-  'estimate at its maximum': partTime('b', 90000, 5, 100000, 100, 0),
+  'estimate at its maximum': partTime('b', 36000, 5, 40000, 100, 0),
 };
 
 for (const [name, changes] of Object.entries(CASES)) {

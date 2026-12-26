@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { METHODS, simulate } from '../docs/assets/calc.js';
 import {
-  DEFAULTS, FIELDS, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
+  DEFAULTS, FIELDS, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, isFullTimeTooLow,
+  parseField, toSimulation,
 } from '../docs/assets/state.js';
 
 test('defaults give the T1 results in whole francs', () => {
@@ -12,10 +13,38 @@ test('defaults give the T1 results in whole francs', () => {
 });
 
 test('amounts accept Swiss thousands separators', () => {
-  for (const text of ['7000', '7 000', "7'000", '7’000', '7\u00a0000', '7\u202f000', ' 7000 ', '7000.00', '7000,00']) {
+  for (const text of ['7000', '7 000', "7'000", '7’000', '7\u00a0000', '7\u202f000', ' 7000 ']) {
     assert.deepEqual(parseField('a.income', text), { value: 7000 }, text);
   }
-  assert.deepEqual(parseField('a.income', '99’999.50'), { value: 99999.5 });
+});
+
+test('amounts are whole francs', () => {
+  for (const text of ['7000.50', '7000,5', '7’000.50', '7000.00', '-7000.50']) {
+    assert.deepEqual(parseField('a.income', text), { error: 'whole' }, text);
+  }
+  assert.deepEqual(parseField('a.workRate', '62.5'), { error: 'step' }, 'centimes would make no sense for a rate');
+});
+
+test('each amount has a realistic maximum', () => {
+  const limits = {
+    household: 25000, perChild: 6000,
+    'a.income': 40000, 'a.fullTimeIncome': 40000, 'a.pensionGap': 3000,
+    'b.income': 40000, 'b.fullTimeIncome': 40000, 'b.pensionGap': 3000,
+  };
+  for (const [key, max] of Object.entries(limits)) {
+    assert.deepEqual(parseField(key, '0'), { value: 0 }, key);
+    assert.deepEqual(parseField(key, String(max)), { value: max }, key);
+    assert.deepEqual(parseField(key, String(max + 1)), { error: 'range' }, key);
+  }
+});
+
+test('part-time work needs a full-time income at least equal to the income', () => {
+  const tooLow = (fullTimeIncome, workRate = 60) => isFullTimeTooLow(
+    { ...DEFAULTS, 'b.workRate': workRate, 'b.fullTimeIncome': fullTimeIncome }, 'b',
+  );
+  assert.equal(tooLow(3599), true);
+  assert.equal(tooLow(3600), false);
+  assert.equal(tooLow(3599, 100), false, 'the field is hidden at a full working rate');
 });
 
 test('invalid text is reported, never guessed', () => {
@@ -23,7 +52,6 @@ test('invalid text is reported, never guessed', () => {
     assert.deepEqual(parseField('a.income', text), { error: 'number' }, text);
   }
   assert.deepEqual(parseField('a.income', '  '), { error: 'required' });
-  assert.deepEqual(parseField('a.income', '100001'), { error: 'range' });
   assert.deepEqual(parseField('a.income', '-1'), { error: 'range' });
   assert.deepEqual(parseField('a.workRate', '63'), { error: 'step' });
   assert.deepEqual(parseField('a.workRate', '105'), { error: 'range' });
@@ -37,7 +65,8 @@ test('full-time estimate', () => {
   assert.equal(estimateFullTime(5000, 70), 7140);
   assert.equal(estimateFullTime(7005, 100), 7005, 'no rounding at a full working rate');
   assert.equal(estimateFullTime(0, 0), null);
-  assert.equal(estimateFullTime(90000, 50), 100000, 'limited to the field maximum');
+  assert.equal(estimateFullTime(30000, 50), 40000, 'limited to the field maximum');
+  assert.equal(estimateFullTime(41, 95), 41, 'rounding never goes below the income');
 });
 
 test('an estimate that differs from the derived value counts as edited', () => {
@@ -57,8 +86,8 @@ test('the pension gap is shared only by cohabiting couples who ask for it', () =
 
 test('share link round trip restores every value', () => {
   const values = {
-    status: 'married', children: 3, household: 4321.5, perChild: 0, sharePension: 'yes',
-    'a.income': 0, 'a.workRate': 0, 'a.fullTimeIncome': 100000, 'a.homeShare': 35, 'a.pensionGap': 5000,
+    status: 'married', children: 3, household: 4321, perChild: 0, sharePension: 'yes',
+    'a.income': 0, 'a.workRate': 0, 'a.fullTimeIncome': 40000, 'a.homeShare': 35, 'a.pensionGap': 3000,
     'b.income': 4100, 'b.workRate': 85, 'b.fullTimeIncome': 4700, 'b.homeShare': 0, 'b.pensionGap': 12,
   };
   assert.deepEqual(Object.keys(values).sort(), Object.keys(FIELDS).sort());
@@ -85,16 +114,22 @@ const link = (changes) => {
   return `#${params}`;
 };
 
-test('out-of-range values are clamped and rates snap to their step', () => {
-  const { kind, values } = decodeShare(link({
-    'a.income': '999999', 'b.income': '-50', 'b.workRate': '63', children: '99', 'a.homeShare': '500',
-  }));
+test('links that break a limit are refused, not corrected', () => {
+  const broken = [
+    { 'a.income': '40001' }, { 'b.income': '-50' }, { household: '25001' }, { perChild: '6001' }, { 'b.pensionGap': '3001' },
+    { children: '7' }, { children: '1.5' }, { 'b.workRate': '63' }, { 'a.homeShare': '105' },
+    { 'b.fullTimeIncome': '3599' },
+  ];
+  for (const changes of broken) assert.deepEqual(decodeShare(link(changes)), { kind: 'invalid' }, JSON.stringify(changes));
+  assert.equal(decodeShare(link({ 'a.fullTimeIncome': '6500' })).kind, 'ok', 'unused at a full working rate');
+});
+
+test('centimes in older links are rounded', () => {
+  const { kind, values } = decodeShare(link({ household: '4321.50', 'a.income': '40000.40', 'a.pensionGap': '-0.4' }));
   assert.equal(kind, 'ok');
-  assert.equal(values['a.income'], 100000);
-  assert.equal(values['b.income'], 0);
-  assert.equal(values['b.workRate'], 65);
-  assert.equal(values.children, 6);
-  assert.equal(values['a.homeShare'], 100);
+  assert.equal(values.household, 4322);
+  assert.equal(values['a.income'], 40000);
+  assert.ok(Object.is(values['a.pensionGap'], 0));
 });
 
 test('unknown keys are ignored', () => {
