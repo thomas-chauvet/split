@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>split: sharing costs as a couple</title>
+  <meta name="description" content="Compare five ways to share costs when your incomes or working hours differ.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="fr" href="fr/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulator">Skip to the simulator</a>
+
+  <header class="site-header">
+    <div class="title-row">
+      <h1>split</h1>
+      <a id="language-switch" href="fr/" lang="fr" hreflang="fr">Français</a>
+    </div>
+    <p class="tagline">Sharing costs as a couple</p>
+    <p class="promise">Compare five ways to share costs when your incomes or working hours differ.</p>
+    <p class="print-only" id="print-date"></p>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#simulator">Simulator</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#switzerland">Taxes and status</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#limits">Limits and privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="simulator" aria-labelledby="simulator-title">
+      <h2 id="simulator-title">Simulator</h2>
+      <p id="script-note" class="notice">The simulator needs JavaScript. The rest of this page works without it.</p>
+      <p id="link-message" class="notice" hidden></p>
+
+      <div id="simulator-app" hidden>
+        <form id="inputs" autocomplete="off" novalidate>
+          <h3>Your figures</h3>
+          <p><strong>Fictional example. Replace it with your own figures.</strong> All amounts are in CHF per month.</p>
+
+          <fieldset>
+            <legend>Your household</legend>
+            <fieldset class="choices">
+              <legend>Status</legend>
+              <label><input type="radio" name="status" value="cohabiting" autocomplete="off" checked> Cohabiting</label>
+              <label><input type="radio" name="status" value="married" autocomplete="off"> Married</label>
+            </fieldset>
+            <div class="field" data-field="children">
+              <label for="children">Children</label>
+              <div class="control">
+                <select id="children" name="children" autocomplete="off">
+                  <option value="0">0</option>
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" data-field="household">
+              <label id="household-label" for="household">Shared costs, excluding children</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="household" name="household" value="5000" aria-describedby="household-error" autocomplete="off">
+              </div>
+              <p class="error" id="household-error" hidden></p>
+            </div>
+            <div class="field" data-field="perChild">
+              <label id="perChild-label" for="perChild">Costs per child, including childcare</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="perChild" name="perChild" value="2000" aria-describedby="perChild-error" autocomplete="off">
+              </div>
+              <p class="error" id="perChild-error" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="partner partner-a">
+            <legend><span class="swatch" aria-hidden="true"></span><span data-name="a">A</span></legend>
+            <div class="field">
+              <label for="a-name">First name of A (optional)</label>
+              <div class="control">
+                <input type="text" id="a-name" name="a.name" maxlength="20" autocomplete="off">
+              </div>
+            </div>
+            <div class="field" data-field="a.income">
+              <label id="a-income-label" for="a-income"><span data-name="a">A</span>: income after tax</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="a-income" name="a.income" value="7000" aria-describedby="a-income-error" autocomplete="off">
+              </div>
+              <p class="error" id="a-income-error" hidden></p>
+              <details>
+                <summary>Which income should I enter?</summary>
+                <p>Use your monthly income after social contributions and tax. If you receive one joint tax bill, subtract your share first. One simple option is to split the bill in proportion to your incomes.</p>
+              </details>
+            </div>
+            <div class="field" data-field="a.workRate">
+              <label id="a-workRate-label" for="a-workRate"><span data-name="a">A</span>: working rate</label>
+              <div class="control percent">
+                <input type="range" min="0" max="100" step="5" value="100" aria-labelledby="a-workRate-label" data-slider="a.workRate" autocomplete="off">
+                <input type="text" inputmode="numeric" id="a-workRate" name="a.workRate" value="100" aria-describedby="a-workRate-error" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="error" id="a-workRate-error" hidden></p>
+            </div>
+            <div class="field" data-field="a.fullTimeIncome">
+              <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>: estimated full-time income after tax</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="a-fullTimeIncome" name="a.fullTimeIncome" value="7000" aria-describedby="a-fullTimeIncome-error" autocomplete="off">
+              </div>
+              <p class="error" id="a-fullTimeIncome-error" hidden></p>
+              <button type="button" class="secondary" data-recalculate="a" hidden>Recalculate estimate</button>
+              <details>
+                <summary>How is this estimated?</summary>
+                <p>This estimate assumes income after tax rises in line with working rate. Tax is progressive, so the real amount is often lower. Correct it if you know better.</p>
+              </details>
+            </div>
+            <div class="field" data-field="a.homeShare">
+              <label id="a-homeShare-label" for="a-homeShare"><span data-name="a">A</span>: freed time spent on the home</label>
+              <div class="control percent">
+                <input type="range" min="0" max="100" step="5" value="100" aria-labelledby="a-homeShare-label" data-slider="a.homeShare" autocomplete="off">
+                <input type="text" inputmode="numeric" id="a-homeShare" name="a.homeShare" value="100" aria-describedby="a-homeShare-error" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="error" id="a-homeShare-error" hidden></p>
+              <details>
+                <summary>What counts as freed time?</summary>
+                <p>Of the time freed by part-time work, how much goes to children and housework? At 60&nbsp;%, two days are freed. If one and a half serve the home, enter 75&nbsp;%.</p>
+              </details>
+            </div>
+            <div class="field" data-field="a.pensionGap">
+              <label id="a-pensionGap-label" for="a-pensionGap"><span data-name="a">A</span>: monthly pension gap from part-time work</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="a-pensionGap" name="a.pensionGap" value="0" aria-describedby="a-pensionGap-error" autocomplete="off">
+              </div>
+              <p class="error" id="a-pensionGap-error" hidden></p>
+              <details>
+                <summary>Where do I find this amount?</summary>
+                <p>Compare your pension statements at both working rates. The default is only an example.</p>
+              </details>
+            </div>
+          </fieldset>
+
+          <fieldset class="partner partner-b">
+            <legend><span class="swatch" aria-hidden="true"></span><span data-name="b">B</span></legend>
+            <div class="field">
+              <label for="b-name">First name of B (optional)</label>
+              <div class="control">
+                <input type="text" id="b-name" name="b.name" maxlength="20" autocomplete="off">
+              </div>
+            </div>
+            <div class="field" data-field="b.income">
+              <label id="b-income-label" for="b-income"><span data-name="b">B</span>: income after tax</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="b-income" name="b.income" value="3600" aria-describedby="b-income-error" autocomplete="off">
+              </div>
+              <p class="error" id="b-income-error" hidden></p>
+              <details>
+                <summary>Which income should I enter?</summary>
+                <p>Use your monthly income after social contributions and tax. If you receive one joint tax bill, subtract your share first. One simple option is to split the bill in proportion to your incomes.</p>
+              </details>
+            </div>
+            <div class="field" data-field="b.workRate">
+              <label id="b-workRate-label" for="b-workRate"><span data-name="b">B</span>: working rate</label>
+              <div class="control percent">
+                <input type="range" min="0" max="100" step="5" value="60" aria-labelledby="b-workRate-label" data-slider="b.workRate" autocomplete="off">
+                <input type="text" inputmode="numeric" id="b-workRate" name="b.workRate" value="60" aria-describedby="b-workRate-error" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="error" id="b-workRate-error" hidden></p>
+            </div>
+            <div class="field" data-field="b.fullTimeIncome">
+              <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>: estimated full-time income after tax</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="b-fullTimeIncome" name="b.fullTimeIncome" value="6000" aria-describedby="b-fullTimeIncome-error" autocomplete="off">
+              </div>
+              <p class="error" id="b-fullTimeIncome-error" hidden></p>
+              <button type="button" class="secondary" data-recalculate="b" hidden>Recalculate estimate</button>
+              <details>
+                <summary>How is this estimated?</summary>
+                <p>This estimate assumes income after tax rises in line with working rate. Tax is progressive, so the real amount is often lower. Correct it if you know better.</p>
+              </details>
+            </div>
+            <div class="field" data-field="b.homeShare">
+              <label id="b-homeShare-label" for="b-homeShare"><span data-name="b">B</span>: freed time spent on the home</label>
+              <div class="control percent">
+                <input type="range" min="0" max="100" step="5" value="100" aria-labelledby="b-homeShare-label" data-slider="b.homeShare" autocomplete="off">
+                <input type="text" inputmode="numeric" id="b-homeShare" name="b.homeShare" value="100" aria-describedby="b-homeShare-error" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="error" id="b-homeShare-error" hidden></p>
+              <details>
+                <summary>What counts as freed time?</summary>
+                <p>Of the time freed by part-time work, how much goes to children and housework? At 60&nbsp;%, two days are freed. If one and a half serve the home, enter 75&nbsp;%.</p>
+              </details>
+            </div>
+            <div class="field" data-field="b.pensionGap">
+              <label id="b-pensionGap-label" for="b-pensionGap"><span data-name="b">B</span>: monthly pension gap from part-time work</label>
+              <div class="control money">
+                <span class="unit" aria-hidden="true">CHF</span>
+                <input type="text" inputmode="decimal" id="b-pensionGap" name="b.pensionGap" value="400" aria-describedby="b-pensionGap-error" autocomplete="off">
+              </div>
+              <p class="error" id="b-pensionGap-error" hidden></p>
+              <details>
+                <summary>Where do I find this amount?</summary>
+                <p>Compare your pension statements at both working rates. The default is only an example.</p>
+              </details>
+            </div>
+          </fieldset>
+
+          <p class="small">Your figures are lost when you close or reload this page.</p>
+        </form>
+
+        <div id="results">
+          <h3>Results</h3>
+          <p id="outdated" class="notice" hidden></p>
+          <p id="notice" class="notice" hidden></p>
+          <div id="print-inputs" class="print-only"></div>
+          <div id="results-body">
+            <p id="totals"></p>
+            <div id="featured"></div>
+            <div id="suggestion-box">
+              <h4>Suggested method</h4>
+              <p class="small">A fairness judgement, not a scientific result</p>
+              <div id="suggestion"></div>
+            </div>
+            <h4>The five methods compared</h4>
+            <p class="small">Bars show the money each person has left. Payments include the pension savings of methods 4 and 5.</p>
+            <ol id="comparison"></ol>
+          </div>
+          <div id="actions">
+            <h4>Keep or share this result</h4>
+            <button type="button" id="print">Print or save as PDF</button>
+            <button type="button" id="share" aria-describedby="share-warning">Create share link</button>
+            <p id="share-warning" class="small">The link contains your figures. Anyone who has it can read them. It does not include first names.</p>
+            <div id="share-panel" hidden>
+              <label for="share-link">Share link</label>
+              <input type="text" id="share-link" readonly>
+              <p id="share-status"></p>
+              <button type="button" id="share-native" class="secondary" hidden>Share with an app</button>
+            </div>
+          </div>
+        </div>
+        <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">The five methods</h2>
+      <div class="method-list">
+        <article class="method" id="method-1">
+          <h3>1. Fifty-fifty</h3>
+          <p>Each pays half the costs.</p>
+          <dl>
+            <dt>Strength</dt>
+            <dd>Very simple.</dd>
+            <dt>Weakness</dt>
+            <dd>Can leave the lower earner with almost nothing.</dd>
+            <dt>Fits when</dt>
+            <dd>Incomes and working rates are close.</dd>
+          </dl>
+        </article>
+        <article class="method" id="method-2">
+          <h3>2. Proportional to income</h3>
+          <p>Each pays the same percentage of income.</p>
+          <dl>
+            <dt>Strength</dt>
+            <dd>Follows real means.</dd>
+            <dt>Weakness</dt>
+            <dd>Treats part-time work for the family as a private choice.</dd>
+            <dt>Fits when</dt>
+            <dd>Salaries differ but rates are equal, or freed time is personal.</dd>
+          </dl>
+        </article>
+        <article class="method" id="method-3">
+          <h3>3. Equal money left</h3>
+          <p>Both keep the same amount.</p>
+          <dl>
+            <dt>Strength</dt>
+            <dd>Same personal spending money.</dd>
+            <dt>Weakness</dt>
+            <dd>Ignores personal reasons for working less.</dd>
+            <dt>Fits when</dt>
+            <dd>The couple pools everything.</dd>
+          </dl>
+        </article>
+        <article class="method" id="method-4">
+          <h3>4. Proportional + pension</h3>
+          <p>Method 2, with the pension gap treated as a shared cost.</p>
+          <dl>
+            <dt>Strength</dt>
+            <dd>Repairs part of the lost pension.</dd>
+            <dt>Weakness</dt>
+            <dd>Does not compensate lost salary.</dd>
+            <dt>Fits when</dt>
+            <dd>Proportional sharing is kept, but one pension suffers.</dd>
+          </dl>
+        </article>
+        <article class="method" id="method-5">
+          <h3>5. Adjusted for home time</h3>
+          <p>Income given up for the home counts as a contribution.</p>
+          <dl>
+            <dt>Strength</dt>
+            <dd>Adapts to each situation.</dd>
+            <dt>Weakness</dt>
+            <dd>Requires agreement on a percentage.</dd>
+            <dt>Fits when</dt>
+            <dd>Part-time work serves the home, fully or partly.</dd>
+          </dl>
+        </article>
+      </div>
+      <h3>How method 5 works</h3>
+      <p>Income given up for the home is the full-time income minus the current income, multiplied by the home share. Costs and pension savings are paid first. What remains is divided in proportion to each income plus the income given up for the home.</p>
+      <p><strong>Method 5 is this site's own construction. It has not been validated by a study.</strong></p>
+    </section>
+
+    <section id="switzerland" aria-labelledby="switzerland-title">
+      <h2 id="switzerland-title">Taxes, marriage and cohabitation</h2>
+      <p class="small">Checked in December 2026</p>
+      <h3>Taxes</h3>
+      <ul>
+        <li>Use after-tax income for sharing, because tax rules can give a family advantage to only one partner.</li>
+        <li><strong>Example, Geneva:</strong> when unmarried parents live together with a minor child and no maintenance payment, the parent with the higher net income receives the splitting rate. The child deduction is shared equally. Rules vary by canton. Source: <a href="#s6">S6</a>.</li>
+        <li>Individual taxation takes effect on 1 January 2032, whatever the marital status. Cantonal rates still have to be set. Source: <a href="#s7">S7</a>.</li>
+      </ul>
+      <h3>What marriage changes</h3>
+      <p id="status-note" hidden></p>
+      <table id="status-table" role="table">
+        <caption>Married and cohabiting couples compared</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Topic</th>
+            <th role="columnheader" scope="col" data-status="married">Married</th>
+            <th role="columnheader" scope="col" data-status="cohabiting">Cohabiting</th>
+            <th role="columnheader" scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">Work at home</th>
+            <td role="cell" data-label="Married" data-status="married">Recognised as a contribution to the family's maintenance (Civil Code, art. 163)</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">No equivalent rule between partners; agree in writing</td>
+            <td role="cell" data-label="Source"><a href="#s8">S8</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Separation, occupational pension</th>
+            <td role="cell" data-label="Married" data-status="married">In principle, each receives half of what the other built up during the marriage</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">No split of pension assets</td>
+            <td role="cell" data-label="Source"><a href="#s9">S9</a>, <a href="#s10">S10</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Separation, AHV/AVS</th>
+            <td role="cell" data-label="Married" data-status="married">Income earned during the marriage is split equally</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">No income splitting</td>
+            <td role="cell" data-label="Source"><a href="#s9">S9</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Child maintenance</th>
+            <td role="cell" data-label="Married" data-status="married">Depends on the situation</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">A parent's contribution can also cover earnings lost through childcare</td>
+            <td role="cell" data-label="Source"><a href="#s11">S11</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Death, AHV/AVS</th>
+            <td role="cell" data-label="Married" data-status="married">Survivor's pension under conditions</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">No widow's or widower's pension</td>
+            <td role="cell" data-label="Source"><a href="#s12">S12</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Inheritance</th>
+            <td role="cell" data-label="Married" data-status="married">Legal heir</td>
+            <td role="cell" data-label="Cohabiting" data-status="cohabiting">Not a legal heir</td>
+            <td role="cell" data-label="Source"><a href="#s10">S10</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Unmarried parents with joint custody can agree in writing to share child-raising credits equally or give them to one parent. Source: <a href="#s13">S13</a>.</li>
+        <li>A simple written cohabitation agreement can record the method, home share and pension compensation. Source: <a href="#s11">S11</a>.</li>
+      </ul>
+    </section>
+
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">What research says</h2>
+      <p class="lead">Pooling money and feeling that costs are fair go with better relationships, but proof of cause is limited. No study we read identifies one best formula.</p>
+      <table id="research-table" role="table">
+        <caption>Studies, findings and limits</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Study</th>
+            <th role="columnheader" scope="col">Finding</th>
+            <th role="columnheader" scope="col">Limits</th>
+            <th role="columnheader" scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th role="rowheader" scope="row">Olson et al., 2023</th>
+            <td role="cell" data-label="Finding">After two years, couples assigned to a joint account rated their relationship higher. In a separate survey, partial merging did not show the same benefits.</td>
+            <td role="cell" data-label="Limits">230 US couples in first marriages. 34&nbsp;% of the joint-account group completed no follow-up, against 12&nbsp;% and 6&nbsp;% in the other groups.</td>
+            <td role="cell" data-label="Source"><a href="#s1">S1</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Gladstone et al., 2022</th>
+            <td role="cell" data-label="Finding">Over about 12 to 14 years, 24.2&nbsp;% of couples who pooled everything separated, against 26.2&nbsp;% with partial pooling and 30.2&nbsp;% with separate money.</td>
+            <td role="cell" data-label="Limits">Association in a British cohort, not proof of cause. Only one of the six studies was randomised.</td>
+            <td role="cell" data-label="Source"><a href="#s2">S2</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Gillespie et al., 2019</th>
+            <td role="cell" data-label="Finding">Feeling that shared expenses are fair predicted relationship quality better than feeling that housework is fair.</td>
+            <td role="cell" data-label="Limits">Non-representative online sample, one point in time.</td>
+            <td role="cell" data-label="Source"><a href="#s3">S3</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">Carlson et al., 2020</th>
+            <td role="cell" data-label="Finding">Women who did most housework were less satisfied. Perceived fairness accounted for 71&nbsp;% of that gap.</td>
+            <td role="cell" data-label="Limits">487 US couples with children, 2006 data, one point in time.</td>
+            <td role="cell" data-label="Source"><a href="#s4">S4</a></td>
+          </tr>
+          <tr role="row">
+            <th role="rowheader" scope="row">University of Zurich, 2024</th>
+            <td role="cell" data-label="Finding">About 30&nbsp;% of mothers who had underestimated the cost of part-time work increased their hours after being informed.</td>
+            <td role="cell" data-label="Limits">Swiss public school teachers. Summary page read, not the full paper.</td>
+            <td role="cell" data-label="Source"><a href="#s5">S5</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Caution:</strong> full pooling does not suit everyone. It reduces independence and may make controlling behaviour easier. Source: <a href="#s1">S1</a>.</p>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Practical guide</h2>
+      <ol>
+        <li>List shared costs: housing, food, childcare, children's insurance, shared holidays.</li>
+        <li>Each records two typical weeks: paid work, childcare, housework and personal time.</li>
+        <li>Agree on the home share. Rounding to the nearest 25&nbsp;% is enough.</li>
+        <li>Choose a method and calculate it on income after tax.</li>
+        <li>Choose accounts: everything pooled, or one joint and two personal accounts. Research favours full pooling; three accounts keep more independence.</li>
+        <li>Put the agreement in writing, especially if you are not married.</li>
+        <li>Review it once a year and after any change in work, income, childcare or status.</li>
+      </ol>
+      <p>If total hours of paid work and home work are very unequal, money alone will not fix the imbalance.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limits, privacy, sources</h2>
+      <div id="limits-list">
+        <h3>Limits</h3>
+        <ul>
+          <li>The home share covers only time freed by part-time work, not evenings and weekends.</li>
+          <li>The full-time income is an estimate.</li>
+          <li>Savings, property, debts, benefits and career effects are not included.</li>
+          <li>The suggested method is an opinion.</li>
+        </ul>
+        <p>General information, not legal, tax or financial advice.</p>
+      </div>
+      <div id="privacy">
+        <h3>Privacy</h3>
+        <p>Your figures are calculated in your browser. This site does not store them, send them to a server, or use cookies or analytics. The site is hosted by GitHub, which logs visitors' IP addresses for security purposes.</p>
+      </div>
+      <div id="sources">
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li id="s1"><span class="source-id">S1</span> <a href="https://doi.org/10.1093/jcr/ucad020" rel="noopener noreferrer">Olson, Rick, Small and Finkel (2023), "Common Cents", Journal of Consumer Research</a></li>
+          <li id="s2"><span class="source-id">S2</span> <a href="https://doi.org/10.1037/pspi0000388" rel="noopener noreferrer">Gladstone, Garbinsky and Mogilner (2022), Journal of Personality and Social Psychology</a></li>
+          <li id="s3"><span class="source-id">S3</span> <a href="https://doi.org/10.1371/journal.pone.0214204" rel="noopener noreferrer">Gillespie, Peterson and Lever (2019), PLoS ONE</a></li>
+          <li id="s4"><span class="source-id">S4</span> <a href="https://doi.org/10.1177/2378023120924805" rel="noopener noreferrer">Carlson, Miller and Rudd (2020), Socius</a></li>
+          <li id="s5"><span class="source-id">S5</span> <a href="https://econ.uzh.ch/en/news/research_news_2024/informed_moms.html" rel="noopener noreferrer">University of Zurich (2024), "Informed Moms, Equal Future"</a></li>
+          <li id="s6"><span class="source-id">S6</span> <a href="https://www.ge.ch/document/637/telecharger" rel="noopener noreferrer">Canton of Geneva, family deductions</a></li>
+          <li id="s7"><span class="source-id">S7</span> <a href="https://www.rsm.global/switzerland/fr/news/reforme-de-limposition-individuelle-en-suisse-entree-en-vigueur-confirmee-au-1er-janvier-2032" rel="noopener noreferrer">RSM Switzerland (2026), individual taxation from 2032</a></li>
+          <li id="s8"><span class="source-id">S8</span> <a href="https://droit-bilingue.ch/rs/lex/1907/00/19070042-a163-en-fr.html" rel="noopener noreferrer">Swiss Civil Code, art. 163</a></li>
+          <li id="s9"><span class="source-id">S9</span> <a href="https://www.bsv.admin.ch/fr/divorce" rel="noopener noreferrer">Federal Social Insurance Office, divorce</a></li>
+          <li id="s10"><span class="source-id">S10</span> <a href="https://www.raiffeisen.ch/rch/fr/connaissances/prevoyance/concubinage-et-prevoyance/bases.html" rel="noopener noreferrer">Raiffeisen (2025), cohabitation in brief</a></li>
+          <li id="s11"><span class="source-id">S11</span> <a href="https://www.raiffeisen.ch/content/dam/www/rch/pdf/privatkunden/vorsorgen-und-absichern/merkblaetter/merkblatt-konkubinat-fr.pdf" rel="noopener noreferrer">Raiffeisen, cohabitation factsheet</a></li>
+          <li id="s12"><span class="source-id">S12</span> <a href="https://www.raiffeisen.ch/magazine/fr/prevoyance/concubinage.html" rel="noopener noreferrer">Raiffeisen, article on unmarried couples</a></li>
+          <li id="s13"><span class="source-id">S13</span> <a href="https://www.ahv-iv.ch/fr/Nouvelles-Infos/post/reduziertes-arbeitspensum-und-weiterbildung" rel="noopener noreferrer">AHV/AVS information centre (2019), part-time work and credits</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
