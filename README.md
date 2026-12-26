@@ -25,6 +25,7 @@ npm test
 - `tests/explain.test.js`: every line of the calculations shown, recomputed and compared with the tool's result
 - `tests/calc.test.js`: the reference cases T1 to T7 with and without the pension gap shared, the invariants and the worked examples
 - `tests/state.test.js`: input validation, the full-time estimate and share links, including hostile ones
+- `tests/tax.test.js`: the Geneva tax example, recomputed from the 2026 rates
 - `tests/parity.test.js`: both pages have the same structure, fields, sources and figures, and use no storage or network API
 
 ## Deploy
@@ -86,8 +87,12 @@ Choices made where the brief left room:
 - **The pension gap and method 4 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
 - **The pension explanation adds two official sources**, S13 and S14.
 - **The sources were checked in December 2026, and some content now differs from the brief.** The brief's Geneva source was replaced (see below). Later sources moved up one number, so S7 to S13 in the brief are S6 to S12 on the site. Child maintenance, child-raising credits and the cohabitation agreement were reworded to match their sources. The Civil Code link now goes to the official publication.
-- **The Geneva tax example is static text, not a calculation in the simulator.** Income after tax already includes tax savings for a child. The rule comes from the canton's 2025 tax guide (S15). The figures are our own estimate from the rates in S16 and S17, with a municipal surcharge of 45.49 for the City of Geneva, and have not been compared with an official calculator. Recalculate them when you update the rates.
+- **The Geneva tax example is static text, not a calculation in the simulator.** Income after tax already includes tax savings for a child. The rule comes from the canton's 2025 tax guide (S15). The figures are our own estimate from the 2026 rates in S16 and S17, with a municipal surcharge of 45.49 for the City of Geneva ([ArCA-2026](https://silgeneve.ch/legis/data/rsg_d3_05p30.htm)). They have not been compared with an official calculator. To update the rates, change them in `tests/tax.test.js` and copy the new results to both pages.
 - **The St. Gallen example is static text and shows deductions, not tax.** It is there because the way a couple shares costs can change who gets the tax relief. The rules come from S20 to S22 and the 2026 amounts from S23. S21 and S22 date from 2021, so use them for the rules only.
+- **Each canton example has its own fold**, so readers open only the one they need.
+- **Family allowances are subtracted from the costs per child, not added to an income.** Otherwise the parent who receives them looks richer than they are.
+- **S4 now cites communication, not perceived fairness**, because that is the link its abstract reports.
+- **The pillar 3a limit is a 2027 amount** (S26). Update it every year.
 - **Figures that could not be confirmed were removed from the research table**, keeping the general findings: the separation rates and study design of S2, the 71 % and the "with children" sample of S4, and the dropout rates and "first marriages" sample of S1.
 - **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero. They do so for cohabiting couples only.
 
