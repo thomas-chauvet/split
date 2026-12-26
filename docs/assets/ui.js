@@ -76,6 +76,7 @@ const partnerOf = (key) => key.split('.')[0];
 
 /** Hidden fields have no effect, so their errors must not block the results. */
 function isVisible(key) {
+  if (key.endsWith('.pensionGap')) return values.status === 'cohabiting';
   return key !== 'perChild' || values.children > 0;
 }
 
@@ -83,6 +84,10 @@ const hasErrors = () => Object.keys(errors).some(isVisible);
 
 function writeField(key, value) {
   const control = form.elements[key];
+  if (control.type === 'checkbox') {
+    control.checked = value === 'yes';
+    return;
+  }
   control.value = String(value);
   const slider = form.querySelector(`[data-slider="${key}"]`);
   if (slider) slider.value = String(value);
@@ -180,10 +185,10 @@ function paymentText(partner, pays, income) {
   return t('result.paysShare', { amount: formatMoney(pays), percent: formatNumber((pays / income) * 100) });
 }
 
-/** What happens to the part of the pension gap that is due to the home. Null when there is none. */
+/** What happens to the part of the pension gap that is due to the home. Null when there is nothing to say. */
 function pensionText(saved, gap) {
   if (saved > 0) return t('result.savings', { amount: formatMoney(saved) });
-  return gap > 0 ? t('result.gap', { amount: formatMoney(gap) }) : null;
+  return gap > 0 && shown.status === 'cohabiting' ? t('result.gap', { amount: formatMoney(gap) }) : null;
 }
 
 function renderPerson(partner, method, scale, gap) {
@@ -209,6 +214,7 @@ const EXACT = { number: formatExact, percent: (value) => `${value}\u00a0%` };
 
 /** The calculation of one method with the figures in use. */
 function renderCalculation(key, result, open) {
+  const { savings } = result[key];
   const lines = explain(key, shown, result, EXACT).map(({ label, partner, expression, value, note }) => {
     const amount = element('strong', '', `CHF\u00a0${formatExact(value)}`);
     const sum = element('p', 'calc-sum', expression ? [`${expression} = `, amount] : [amount]);
@@ -220,6 +226,7 @@ function renderCalculation(key, result, open) {
   const panel = element('details', 'calc', [
     element('summary', '', t('calc.open', { number: METHODS.indexOf(key) + 1 })),
     element('p', '', t(`calc.formula.${key}`)),
+    ...(savings.a + savings.b > 0 ? [element('p', '', t('calc.formula.pension'))] : []),
     element('ol', '', lines),
   ]);
   panel.dataset.method = key;
@@ -233,7 +240,7 @@ function renderMethod(key, result, scale, open) {
       element('h4', '', methodTitle(key)),
       element('p', 'small', t(`rule.${key}`)),
     ]),
-    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.proRataPension.savings[p]))),
+    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.pension[p]))),
     renderCalculation(key, result, open),
   ]);
 }
@@ -259,6 +266,10 @@ function renderResults() {
     return;
   }
 
+  const hasGap = result.pension.a + result.pension.b > 0;
+  byId('pension-empty').hidden = hasGap;
+  // A hidden element still counts in a description, so the note is linked only while it shows.
+  form.elements.sharePension.setAttribute('aria-describedby', hasGap ? 'pension-help' : 'pension-help pension-empty');
   const status = affordability(result);
   const notice = status === 'ok' ? '' : t(`notice.${status}`);
   setMessage('notice', notice);
@@ -296,8 +307,11 @@ function renderPrintInputs() {
     }));
     return element('table', className, [body]);
   };
+  const married = shown.status === 'married';
+  const isUnused = (name, p) => (PART_TIME_FIELDS.includes(name) && shown[`${p}.workRate`] === 100)
+    || (name === 'pensionGap' && married);
   const partnerRow = (name, format) => [t(`print.${name}`), ...PARTNERS.map((p) => (
-    PART_TIME_FIELDS.includes(name) && shown[`${p}.workRate`] === 100 ? notUsed : format(shown[`${p}.${name}`])
+    isUnused(name, p) ? notUsed : format(shown[`${p}.${name}`])
   ))];
   const percent = (value) => `${value}\u00a0%`;
   byId('print-inputs').replaceChildren(
@@ -308,6 +322,7 @@ function renderPrintInputs() {
       [t('print.children'), String(shown.children)],
       [t('print.household'), formatMoney(shown.household)],
       [t('print.perChild'), shown.children > 0 ? formatMoney(shown.perChild) : notUsed],
+      [t('print.sharePension'), married ? notUsed : t(`print.${shown.sharePension}`)],
     ]),
     table('partners', [
       ['', ...PARTNERS.map(displayName)],
@@ -328,6 +343,8 @@ function renderPrintDate() {
 /** Shows or hides fields, then renders results when every visible field is valid. */
 function update() {
   for (const node of form.querySelectorAll('[data-field]')) node.hidden = !isVisible(node.dataset.field);
+  byId('pension-choice').hidden = values.status === 'married';
+  byId('pension-married').hidden = values.status !== 'married';
   for (const note of form.querySelectorAll('[data-full-rate]')) {
     note.hidden = values[`${note.dataset.fullRate}.workRate`] < 100;
   }
@@ -410,6 +427,12 @@ form.addEventListener('input', ({ target }) => {
   if (target.dataset.slider) form.elements[key].value = target.value;
   if (key.endsWith('.fullTimeIncome')) edited[partnerOf(key)] = true;
   readField(key, target.value);
+  update();
+});
+
+// The checkbox sits with the results, outside the form element, so its events do not reach the form.
+form.elements.sharePension.addEventListener('input', ({ target }) => {
+  readField(target.name, target.checked ? 'yes' : 'no');
   update();
 });
 

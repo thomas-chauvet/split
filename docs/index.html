@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>split: sharing costs as a couple</title>
-  <meta name="description" content="Compare five ways to share costs when your incomes or working hours differ.">
+  <meta name="description" content="Compare four ways to share costs when your incomes or working hours differ.">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="fr" href="fr/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
       <a id="language-switch" href="fr/" lang="fr" hreflang="fr">Français</a>
     </div>
     <p class="tagline">Sharing costs as a couple</p>
-    <p class="promise">Compare five ways to share costs when your incomes or working hours differ.</p>
+    <p class="promise">Compare four ways to share costs when your incomes or working hours differ.</p>
     <p class="print-only" id="print-date"></p>
     <nav aria-label="Sections">
       <ul>
@@ -115,7 +115,7 @@
               </div>
               <p class="error" id="a-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="a">At 100&nbsp;%, no time is freed, so the next three settings do not change the results. Lower the working rate to use them.</p>
+            <p class="small full-rate-note" data-full-rate="a">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="a.fullTimeIncome">
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>: estimated full-time income after tax</label>
               <div class="control money">
@@ -191,7 +191,7 @@
               </div>
               <p class="error" id="b-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="b">At 100&nbsp;%, no time is freed, so the next three settings do not change the results. Lower the working rate to use them.</p>
+            <p class="small full-rate-note" data-full-rate="b">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="b.fullTimeIncome">
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>: estimated full-time income after tax</label>
               <div class="control money">
@@ -248,9 +248,15 @@
           <p id="notice" class="notice" hidden></p>
           <div id="print-inputs" class="print-only"></div>
           <div id="results-body">
+            <div id="pension-choice">
+              <label><input type="checkbox" name="sharePension" value="yes" form="inputs" aria-describedby="pension-help" autocomplete="off"> Share the 2nd pillar gap in all methods</label>
+              <p id="pension-help" class="small">Counts the pension lost to home time as a shared cost. Payments then include the amount set aside for it. <a href="#pension">What is the pension gap?</a></p>
+              <p id="pension-empty" class="small" hidden>There is no gap to share with these figures, so this box changes nothing.</p>
+            </div>
+            <p id="pension-married" class="small" hidden>For married couples, the 2nd pillar built up during the marriage is in principle split equally in a divorce, so it isn't counted here. Part-time work still lowers your total pension. Source: <a href="#s8">S8</a>.</p>
             <p id="totals"></p>
-            <p class="small">Bars show the money each person has left. In methods 4 and 5, payments include the amount set aside for the pension. <a href="#pension">What is the pension gap?</a></p>
-            <p id="calc-note" class="small">Each method has a panel with its full calculation, using your figures. Change a figure in the form and every step updates. Check these first: the home share and the pension gap, used in methods 4 and 5, and the full-time income, an estimate used in method 5.</p>
+            <p class="small">Bars show the money each person has left.</p>
+            <p id="calc-note" class="small">Each method has a panel with its full calculation, using your figures. Change a figure in the form and every step updates. Check these first: the home share, the full-time income (an estimate used in method 4) and, if you share it, the pension gap.</p>
             <ol id="comparison"></ol>
           </div>
           <div id="actions">
@@ -271,7 +277,7 @@
     </section>
 
     <section id="methods" aria-labelledby="methods-title">
-      <h2 id="methods-title">The five methods</h2>
+      <h2 id="methods-title">The four methods</h2>
       <details class="fold" id="method-1">
         <summary><h3>1. Fifty-fifty</h3></summary>
         <p>Each pays half the costs.</p>
@@ -309,19 +315,7 @@
         </dl>
       </details>
       <details class="fold" id="method-4">
-        <summary><h3>4. Proportional + pension</h3></summary>
-        <p>Method 2, with the pension gap treated as a shared cost.</p>
-        <dl>
-          <dt>Strength</dt>
-          <dd>Repairs part of the lost pension.</dd>
-          <dt>Weakness</dt>
-          <dd>Does not compensate lost salary.</dd>
-          <dt>Fits when</dt>
-          <dd>Proportional sharing is kept, but one pension suffers.</dd>
-        </dl>
-      </details>
-      <details class="fold" id="method-5">
-        <summary><h3>5. Adjusted for home time</h3></summary>
+        <summary><h3>4. Adjusted for home time</h3></summary>
         <p>Income given up for the home counts as a contribution.</p>
         <dl>
           <dt>Strength</dt>
@@ -335,6 +329,7 @@
       <details class="fold" id="pension">
         <summary><h3>The pension gap, step by step</h3></summary>
         <p><strong>The pension gap is money that no longer goes into one person's pension because they work part-time.</strong> It comes on top of the lost salary, and is mostly felt at retirement.</p>
+        <p>The checkbox above the results is for cohabiting couples. For married couples, a divorce in principle splits the 2nd pillar built up during the marriage, which shares the loss. Source: <a href="#s8">S8</a>.</p>
         <ul>
           <li>The employee and the employer both pay into the occupational pension (2nd pillar). The employer pays at least half. With a lower salary, both pay less. Source: <a href="#s14">S14</a>.</li>
           <li>Contributions often fall faster than the salary. A fixed amount is deducted from the salary first, and by law it is not reduced for part-time work. Some pension funds do reduce it. Source: <a href="#s13">S13</a>.</li>
@@ -360,25 +355,26 @@
             <p class="flow-title">Both incomes together: CHF&nbsp;10’600</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-costs" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="3.77" height="8"/><rect class="fill-rest" x="69.81" width="30.19" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-costs" aria-hidden="true"></span>Shared costs CHF&nbsp;7’000</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B's pension CHF&nbsp;400</span> <span class="key"><span class="swatch fill-rest" aria-hidden="true"></span>Left to divide CHF&nbsp;3’200</span></p>
-            <p>Methods 4 and 5 do this. The couple puts the CHF&nbsp;400 into savings for B's retirement.</p>
+            <p>With the box ticked, every method does this. The couple puts the CHF&nbsp;400 into savings for B's retirement.</p>
           </li>
           <li>
             <h4>See who bears the gap</h4>
-            <p class="flow-title">Methods 1, 2 and 3: nothing is set aside</p>
+            <p class="flow-title">Box unticked: nothing is set aside</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="gap" x="0" width="100" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch gap" aria-hidden="true"></span>B loses CHF&nbsp;400</span></p>
-            <p class="flow-title">Method 4: shared in proportion to income</p>
+            <p class="flow-title">Box ticked, method 2: shared in proportion to income</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="33.96" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A pays CHF&nbsp;264</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B pays CHF&nbsp;136</span></p>
-            <p class="flow-title">Method 5: income given up for the home also counts</p>
+            <p class="flow-title">Box ticked, method 4: income given up for the home also counts</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="53.85" height="8"/><rect class="fill-b" x="53.85" width="46.15" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A pays CHF&nbsp;215</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B pays CHF&nbsp;185</span></p>
+            <p>Methods 1 and 3 share it equally: CHF&nbsp;200 each.</p>
           </li>
         </ol>
       </details>
-      <details class="fold" id="method-5-steps">
-        <summary><h3>Method 5, step by step</h3></summary>
-        <p>Method 5 counts income given up for the home as if it had been earned. The example is the same.</p>
+      <details class="fold" id="method-4-steps">
+        <summary><h3>Method 4, step by step</h3></summary>
+        <p>Method 4 counts income given up for the home as if it had been earned. The example is the same, with the 2nd pillar box ticked.</p>
         <ol class="steps">
           <li>
             <h4>Calculate the income B gives up for the home</h4>
@@ -402,7 +398,7 @@
           </li>
         </ol>
       </details>
-      <p><strong>Method 5 is this site's own construction. It has not been validated by a study.</strong></p>
+      <p><strong>Method 4 is this site's own construction. It has not been validated by a study.</strong></p>
     </section>
 
     <section id="switzerland" aria-labelledby="switzerland-title">

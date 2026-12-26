@@ -8,7 +8,7 @@ import {
 test('defaults give the T1 results in whole francs', () => {
   const result = simulate(toSimulation(DEFAULTS));
   const left = METHODS.map((key) => [Math.round(result[key].left.a), Math.round(result[key].left.b)]);
-  assert.deepEqual(left, [[3500, 100], [2377, 1223], [1800, 1800], [2113, 1087], [1723, 1477]]);
+  assert.deepEqual(left, [[3500, 100], [2377, 1223], [1800, 1800], [1938, 1662]]);
 });
 
 test('amounts accept Swiss thousands separators', () => {
@@ -48,15 +48,22 @@ test('an estimate that differs from the derived value counts as edited', () => {
   assert.equal(estimateIsEdited({ ...DEFAULTS, 'a.fullTimeIncome': 6500 }, 'a'), true, 'also at a full working rate');
 });
 
+test('the pension gap is shared only by cohabiting couples who ask for it', () => {
+  const shared = (changes) => toSimulation({ ...DEFAULTS, ...changes }).sharePension;
+  assert.equal(shared({}), false);
+  assert.equal(shared({ sharePension: 'yes' }), true);
+  assert.equal(shared({ sharePension: 'yes', status: 'married' }), false);
+});
+
 test('share link round trip restores every value', () => {
   const values = {
-    status: 'married', children: 3, household: 4321.5, perChild: 0,
+    status: 'married', children: 3, household: 4321.5, perChild: 0, sharePension: 'yes',
     'a.income': 0, 'a.workRate': 0, 'a.fullTimeIncome': 100000, 'a.homeShare': 35, 'a.pensionGap': 5000,
     'b.income': 4100, 'b.workRate': 85, 'b.fullTimeIncome': 4700, 'b.homeShare': 0, 'b.pensionGap': 12,
   };
   assert.deepEqual(Object.keys(values).sort(), Object.keys(FIELDS).sort());
   assert.deepEqual(decodeShare(`#${encodeShare(values)}`), { kind: 'ok', values });
-  assert.ok(encodeShare(values).startsWith('v=1&'));
+  assert.ok(encodeShare(values).startsWith('v=2&'));
 });
 
 test('names are never encoded', () => {
@@ -91,11 +98,12 @@ test('unknown keys are ignored', () => {
 
 test('malformed or hostile links are rejected as a whole', () => {
   const hostile = [
-    link({ v: '2' }), link({ v: null }), link({ 'a.income': null }), link({ 'a.income': '' }),
+    link({ v: '1' }), link({ v: null }), link({ 'a.income': null }), link({ 'a.income': '' }),
     link({ 'a.income': '<img src=x onerror=alert(1)>' }), link({ 'a.income': 'NaN' }),
     link({ 'a.income': 'Infinity' }), link({ 'a.income': '1e3' }), link({ 'a.income': '9'.repeat(400) }),
     link({ status: 'javascript:alert(1)' }), link({ status: 'constructor' }),
-    `${link({})}&a.income=1`, '#v=1', '#%E0%A4%A', '#<script>alert(1)</script>', '#=&=&', `#${'a=1&'.repeat(50000)}`,
+    link({ sharePension: null }), link({ sharePension: 'true' }),
+    `${link({})}&a.income=1`, '#v=2', '#%E0%A4%A', '#<script>alert(1)</script>', '#=&=&', `#${'a=1&'.repeat(50000)}`,
   ];
   for (const fragment of hostile) assert.deepEqual(decodeShare(fragment), { kind: 'invalid' }, fragment.slice(0, 80));
 });
