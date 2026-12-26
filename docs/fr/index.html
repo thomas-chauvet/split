@@ -104,6 +104,7 @@
               <details>
                 <summary>Quel revenu indiquer&nbsp;?</summary>
                 <p>Indiquez votre revenu mensuel après cotisations sociales et impôt. Si vous recevez une facture d'impôt commune, déduisez d'abord votre part. Une option simple est de la répartir au prorata de vos revenus.</p>
+                <p>Utilisez votre impôt réel, avec les réductions liées à votre enfant. Elles sont déjà comptées ici, ne les ajoutez donc pas une seconde fois.</p>
               </details>
             </div>
             <div class="field" data-field="a.workRate">
@@ -180,6 +181,7 @@
               <details>
                 <summary>Quel revenu indiquer&nbsp;?</summary>
                 <p>Indiquez votre revenu mensuel après cotisations sociales et impôt. Si vous recevez une facture d'impôt commune, déduisez d'abord votre part. Une option simple est de la répartir au prorata de vos revenus.</p>
+                <p>Utilisez votre impôt réel, avec les réductions liées à votre enfant. Elles sont déjà comptées ici, ne les ajoutez donc pas une seconde fois.</p>
               </details>
             </div>
             <div class="field" data-field="b.workRate">
@@ -410,6 +412,40 @@
           <li>Partagez sur la base du revenu après impôt, car les règles fiscales peuvent accorder un avantage familial à un seul des partenaires. Les règles varient selon le canton.</li>
           <li>L'imposition individuelle entre en vigueur le 1er janvier 2032, quel que soit l'état civil. Les barèmes cantonaux doivent encore être fixés. Source&nbsp;: <a href="#s6">S6</a>.</li>
         </ul>
+        <p><strong>Exemple, Genève&nbsp;:</strong> quand des parents non mariés vivent ensemble et qu'aucune pension alimentaire n'est versée, le splitting, qui réduit l'impôt, revient en règle générale au parent dont le revenu net est le plus élevé. L'essentiel de l'économie d'impôt liée à l'enfant peut alors se retrouver dans le revenu d'une seule personne. Source&nbsp;: <a href="#s15">S15</a>.</p>
+        <table id="tax-table" role="table">
+          <caption>Impôt sur le revenu estimé d'un couple non marié vivant ensemble, en CHF par mois</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Personne</th>
+              <th role="columnheader" scope="col">Sans enfant</th>
+              <th role="columnheader" scope="col">Un enfant</th>
+              <th role="columnheader" scope="col">Économie</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">Alex</th>
+              <td role="cell" data-label="Sans enfant">1’322</td>
+              <td role="cell" data-label="Un enfant">532</td>
+              <td role="cell" data-label="Économie">790</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Sam</th>
+              <td role="cell" data-label="Sans enfant">278</td>
+              <td role="cell" data-label="Un enfant">83</td>
+              <td role="cell" data-label="Économie">195</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Ménage</th>
+              <td role="cell" data-label="Sans enfant">1’600</td>
+              <td role="cell" data-label="Un enfant">615</td>
+              <td role="cell" data-label="Économie">985</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Alex reçoit CHF&nbsp;790 des CHF&nbsp;985 économisés. Le revenu après impôt comprend déjà cette économie, le total du ménage est donc juste. Si un revenu paraît plus élevé en partie pour cette raison, vous pouvez en tenir compte en choisissant une méthode.</p>
+        <p class="small">Couple fictif en Ville de Genève. Revenus nets&nbsp;: CHF&nbsp;90’000 par an pour Alex et CHF&nbsp;43’200 pour Sam. Frais de garde&nbsp;: CHF&nbsp;1’000 par mois. Notre propre estimation, avec les barèmes cantonaux 2025 et fédéraux 2026. Elle suppose des primes d'assurance-maladie de CHF&nbsp;6’000 par an et par adulte et de CHF&nbsp;1’800 pour l'enfant, et un partage égal des déductions liées à l'enfant. Sources&nbsp;: <a href="#s16">S16</a>, <a href="#s17">S17</a>.</p>
       </details>
       <details class="fold">
         <summary><h3>Ce que change le mariage</h3></summary>
@@ -569,6 +605,9 @@
           <li id="s12"><span class="source-id">S12</span> <a href="https://www.ahv-iv.ch/fr/Nouvelles-Infos/post/reduziertes-arbeitspensum-und-weiterbildung" rel="noopener noreferrer">Centre d'information AVS/AI (2019), temps partiel et bonifications</a></li>
           <li id="s13"><span class="source-id">S13</span> <a href="https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/que-se-passe-t-il-si-je-travaille-temps-partiel" rel="noopener noreferrer">Office fédéral des assurances sociales, temps partiel et prévoyance professionnelle (montants 2026)</a></li>
           <li id="s14"><span class="source-id">S14</span> <a href="https://www.ch.ch/fr/retraite/prevoyance-vieillesse/prevoyance-professionnelle-2e-pilier/" rel="noopener noreferrer">ch.ch, le deuxième pilier</a></li>
+          <li id="s15"><span class="source-id">S15</span> <a href="https://www.getax.ch/support/guide/declaration2025/Chargesdefamille.html" rel="noopener noreferrer">Canton de Genève, guide fiscal 2025, charges de famille</a></li>
+          <li id="s16"><span class="source-id">S16</span> <a href="https://www.getax.ch/support/guide/declaration2025/Impotsurlerevenubaremesetcalculs.html" rel="noopener noreferrer">Canton de Genève, guide fiscal 2025, barèmes de l'impôt sur le revenu</a></li>
+          <li id="s17"><span class="source-id">S17</span> <a href="https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf" rel="noopener noreferrer">Administration fédérale des contributions, barèmes et déductions 2026 (en allemand)</a></li>
         </ul>
       </details>
     </section>
