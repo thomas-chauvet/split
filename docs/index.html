@@ -300,10 +300,11 @@
             <h4>Keep or share this result</h4>
             <button type="button" id="print">Print or save as PDF</button>
             <button type="button" id="share" aria-describedby="share-warning">Create share link</button>
-            <p id="share-warning" class="small">The link contains your figures. Anyone who has it can read them. It does not include first names.</p>
+            <p id="share-warning" class="small">The link contains your figures and any first names you entered. Anyone who has it can read them.</p>
             <div id="share-panel" hidden>
               <label for="share-link">Share link</label>
               <input type="text" id="share-link" readonly>
+              <button type="button" id="share-copy">Copy link</button>
               <p id="share-status"></p>
               <button type="button" id="share-native" class="secondary" hidden>Share with an app</button>
             </div>

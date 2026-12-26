@@ -62,12 +62,19 @@ test('share link round trip restores every value', () => {
     'b.income': 4100, 'b.workRate': 85, 'b.fullTimeIncome': 4700, 'b.homeShare': 0, 'b.pensionGap': 12,
   };
   assert.deepEqual(Object.keys(values).sort(), Object.keys(FIELDS).sort());
-  assert.deepEqual(decodeShare(`#${encodeShare(values)}`), { kind: 'ok', values });
+  assert.deepEqual(decodeShare(`#${encodeShare(values)}`), { kind: 'ok', values, names: { a: '', b: '' } });
   assert.ok(encodeShare(values).startsWith('v=2&'));
 });
 
-test('names are never encoded', () => {
-  assert.doesNotMatch(encodeShare({ ...DEFAULTS, 'a.name': 'Camille' }), /name|Camille/);
+test('share link carries first names when they are filled in', () => {
+  const names = { a: 'Zoé & Lou=#1', b: '<b>李</b>' };
+  assert.deepEqual(decodeShare(`#${encodeShare(DEFAULTS, names)}`), { kind: 'ok', values: DEFAULTS, names });
+  assert.deepEqual(decodeShare(`#${encodeShare(DEFAULTS, { a: ' Camille ', b: '  ' })}`).names, { a: 'Camille', b: '' });
+  assert.doesNotMatch(encodeShare(DEFAULTS, { a: '', b: ' ' }), /name/, 'empty names are left out');
+});
+
+test('names from a link are limited to the length of their field', () => {
+  assert.equal(decodeShare(link({ 'a.name': 'x'.repeat(50) })).names.a, 'x'.repeat(20));
 });
 
 const link = (changes) => {
@@ -91,9 +98,10 @@ test('out-of-range values are clamped and rates snap to their step', () => {
 });
 
 test('unknown keys are ignored', () => {
-  const { kind, values } = decodeShare(link({ hack: '<script>', '__proto__': 'x', 'a.name': 'Eve' }));
+  const { kind, values, names } = decodeShare(link({ hack: '<script>', '__proto__': 'x', 'c.name': 'Eve' }));
   assert.equal(kind, 'ok');
   assert.deepEqual(values, DEFAULTS);
+  assert.deepEqual(names, { a: '', b: '' });
 });
 
 test('malformed or hostile links are rejected as a whole', () => {
@@ -103,7 +111,7 @@ test('malformed or hostile links are rejected as a whole', () => {
     link({ 'a.income': 'Infinity' }), link({ 'a.income': '1e3' }), link({ 'a.income': '9'.repeat(400) }),
     link({ status: 'javascript:alert(1)' }), link({ status: 'constructor' }),
     link({ sharePension: null }), link({ sharePension: 'true' }),
-    `${link({})}&a.income=1`, '#v=2', '#%E0%A4%A', '#<script>alert(1)</script>', '#=&=&', `#${'a=1&'.repeat(50000)}`,
+    `${link({})}&a.income=1`, `${link({ 'a.name': 'Eve' })}&a.name=Bob`, '#v=2', '#%E0%A4%A', '#<script>alert(1)</script>', '#=&=&', `#${'a=1&'.repeat(50000)}`,
   ];
   for (const fragment of hostile) assert.deepEqual(decodeShare(fragment), { kind: 'invalid' }, fragment.slice(0, 80));
 });
