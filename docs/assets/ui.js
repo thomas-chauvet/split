@@ -209,6 +209,7 @@ const EXACT = { number: formatExact, percent: (value) => `${value}\u00a0%` };
 
 /** The calculation of one method with the figures in use. */
 function renderCalculation(key, result, open) {
+  const { savings } = result[key];
   const lines = explain(key, shown, result, EXACT).map(({ label, partner, expression, value, note }) => {
     const amount = element('strong', '', `CHF\u00a0${formatExact(value)}`);
     const sum = element('p', 'calc-sum', expression ? [`${expression} = `, amount] : [amount]);
@@ -220,6 +221,7 @@ function renderCalculation(key, result, open) {
   const panel = element('details', 'calc', [
     element('summary', '', t('calc.open', { number: METHODS.indexOf(key) + 1 })),
     element('p', '', t(`calc.formula.${key}`)),
+    ...(savings.a + savings.b > 0 ? [element('p', '', t('calc.formula.pension'))] : []),
     element('ol', '', lines),
   ]);
   panel.dataset.method = key;
@@ -233,7 +235,7 @@ function renderMethod(key, result, scale, open) {
       element('h4', '', methodTitle(key)),
       element('p', 'small', t(`rule.${key}`)),
     ]),
-    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.proRataPension.savings[p]))),
+    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.pension[p]))),
     renderCalculation(key, result, open),
   ]);
 }

@@ -8,7 +8,7 @@ import {
 test('defaults give the T1 results in whole francs', () => {
   const result = simulate(toSimulation(DEFAULTS));
   const left = METHODS.map((key) => [Math.round(result[key].left.a), Math.round(result[key].left.b)]);
-  assert.deepEqual(left, [[3500, 100], [2377, 1223], [1800, 1800], [2113, 1087], [1723, 1477]]);
+  assert.deepEqual(left, [[3500, 100], [2377, 1223], [1800, 1800], [1938, 1662]]);
 });
 
 test('amounts accept Swiss thousands separators', () => {

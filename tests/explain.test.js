@@ -27,22 +27,34 @@ const CASES = {
 };
 
 for (const [name, changes] of Object.entries(CASES)) {
-  test(`every line shown gives the tool's result: ${name}`, () => {
-    const values = { ...DEFAULTS, ...changes };
-    const result = simulate(toSimulation(values));
-    for (const method of METHODS) {
-      const lines = explain(method, values, result, plain);
-      for (const { label, expression, value, note } of lines) {
-        for (const { [`calc.${label}`]: text, [`calc.note.${note}`]: noteText } of Object.values(STRINGS)) {
-          assert.ok(text, label);
-          assert.ok(!note || noteText, note);
+  for (const sharePension of [false, true]) {
+    test(`every line shown gives the tool's result: ${name}, pension gap ${sharePension ? 'shared' : 'not shared'}`, () => {
+      const values = { ...DEFAULTS, ...changes };
+      const result = simulate({ ...toSimulation(values), sharePension });
+      for (const method of METHODS) {
+        const lines = explain(method, values, result, plain);
+        for (const { label, expression, value, note } of lines) {
+          for (const { [`calc.${label}`]: text, [`calc.note.${note}`]: noteText } of Object.values(STRINGS)) {
+            assert.ok(text, label);
+            assert.ok(!note || noteText, note);
+          }
+          if (!expression || note === 'capped') continue;
+          const tolerance = note === 'rounded' ? 5 : 1e-6;
+          assert.ok(Math.abs(compute(expression) - value) <= tolerance, `${method} ${label}: ${expression} = ${value}`);
         }
-        if (!expression || note === 'capped') continue;
-        const tolerance = note === 'rounded' ? 5 : 1e-6;
-        assert.ok(Math.abs(compute(expression) - value) <= tolerance, `${method} ${label}: ${expression} = ${value}`);
+        const kept = lines.filter((line) => line.label === 'keeps').map((line) => line.value);
+        assert.deepEqual(kept, [result[method].left.a, result[method].left.b]);
       }
-      const kept = lines.filter((line) => line.label === 'keeps').map((line) => line.value);
-      assert.deepEqual(kept, [result[method].left.a, result[method].left.b]);
-    }
-  });
+    });
+  }
 }
+
+test('pension lines appear in every method when the gap is shared, and in none otherwise', () => {
+  for (const sharePension of [false, true]) {
+    const result = simulate({ ...toSimulation(DEFAULTS), sharePension });
+    for (const method of METHODS) {
+      const pension = explain(method, DEFAULTS, result, plain).filter((line) => line.label === 'pension');
+      assert.deepEqual(pension.map((line) => line.value), sharePension ? [0, 400] : [], method);
+    }
+  }
+});
