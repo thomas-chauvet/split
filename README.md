@@ -60,7 +60,8 @@ Choices made where the brief left room:
 - **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
 - **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
 - **Both partners always show the same settings.** The brief hid three of them at a working rate of 100 %. A note now says that they have no effect at that rate, and the print shows them as "not used".
-- **Long explanations are folded.** The methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the four results, the research caution, the limits and the privacy text always stay visible.
+- **Long explanations are folded.** The instructions for the site, the methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the four results, the research caution, the limits and the privacy text always stay visible.
+- **The checklist of numbers is not saved.** Its boxes have no name, are not in share links and are not printed.
 - **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are shown to the centime. The print includes only the calculations that are open.
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.

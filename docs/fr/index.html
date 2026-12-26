@@ -26,6 +26,7 @@
     <p class="print-only" id="print-date"></p>
     <nav aria-label="Rubriques">
       <ul>
+        <li><a href="#how-to">Mode d'emploi</a></li>
         <li><a href="#simulator">Simulateur</a></li>
         <li><a href="#methods">Méthodes</a></li>
         <li><a href="#switzerland">Impôts et statut</a></li>
@@ -41,6 +42,40 @@
       <h2 id="simulator-title">Simulateur</h2>
       <p id="script-note" class="notice">Le simulateur a besoin de JavaScript. Le reste de la page fonctionne sans.</p>
       <p id="link-message" class="notice" hidden></p>
+
+      <details class="fold" id="how-to">
+        <summary><h3>Mode d'emploi du site</h3></summary>
+        <p>Réunissez ces chiffres, saisissez-les dans le simulateur, puis choisissez le résultat qui vous paraît juste à tous les deux.</p>
+        <h4>Les chiffres à réunir</h4>
+        <p>Tous les montants sont en CHF par mois. Divisez les montants annuels par 12. Les cases cochées ne sont pas enregistrées.</p>
+        <fieldset class="checklist">
+          <legend>Votre ménage</legend>
+          <label><input type="checkbox" autocomplete="off"> <span>Nombre d'enfants</span></label>
+          <label><input type="checkbox" autocomplete="off"> <span>Charges communes hors enfants&nbsp;: logement, alimentation, vacances communes</span></label>
+          <label><input type="checkbox" autocomplete="off"> <span>Frais par enfant, avec la garde et l'assurance de l'enfant. Si vous avez plusieurs enfants, prenez la moyenne.</span></label>
+        </fieldset>
+        <fieldset class="checklist">
+          <legend>Chaque partenaire</legend>
+          <label><input type="checkbox" autocomplete="off"> <span>Revenu après cotisations sociales et impôt. Si vous ne connaissez pas votre impôt, <a href="#tax-estimate">estimez-le</a>.</span></label>
+          <label><input type="checkbox" autocomplete="off"> <span>Taux de travail, à 5&nbsp;% près</span></label>
+        </fieldset>
+        <fieldset class="checklist">
+          <legend>Seulement à temps partiel</legend>
+          <label><input type="checkbox" autocomplete="off"> <span>Revenu à 100&nbsp;% après impôt, si vous le connaissez. Sinon, le site l'estime.</span></label>
+          <label><input type="checkbox" autocomplete="off"> <span>Part consacrée au foyer&nbsp;: la part du temps libéré par le temps partiel qui va aux enfants et au ménage</span></label>
+          <label><input type="checkbox" autocomplete="off"> <span>Perte de prévoyance, si vous n'êtes pas mariés. <a href="#pension">Voyez ce que c'est</a>, puis demandez les chiffres à la caisse de pension.</span></label>
+        </fieldset>
+        <h4>Les étapes</h4>
+        <ol>
+          <li>Remplacez tous les chiffres de l'exemple par les vôtres. Commencez par le ménage, puis remplissez A et B, un partenaire chacun.</li>
+          <li>En cas de temps partiel, vérifiez le revenu à 100&nbsp;% et la part consacrée au foyer. Si vous ne connaissez pas la perte de prévoyance, indiquez 0 pour effacer le chiffre de l'exemple.</li>
+          <li>Si vous n'êtes pas mariés, décidez si vous cochez la case du 2e pilier au-dessus des résultats. Elle compte comme une charge commune la prévoyance perdue à cause du temps consacré au foyer.</li>
+          <li>Comparez ce que chacun paie et ce qui lui reste. Ouvrez un calcul pour voir chaque étape.</li>
+          <li>Choisissez une méthode ensemble. <a href="#methods">Voyez dans quels cas chacune convient</a>.</li>
+          <li>Imprimez le résultat, enregistrez-le en PDF ou créez un lien de partage. Vos chiffres sont perdus si vous fermez ou rechargez la page.</li>
+          <li>Suivez le <a href="#guide">guide pratique</a> pour mettre votre accord en place.</li>
+        </ol>
+      </details>
 
       <div id="simulator-app" hidden>
         <form id="inputs" autocomplete="off" novalidate>
