@@ -79,13 +79,20 @@ test('affordability distinguishes excessive costs from excessive pension savings
   assert.equal(affordability(simulate(tight)), 'pension');
 });
 
+test('no method is suggested when costs exceed income', () => {
+  assert.equal(suggest(CASES['T7 costs exceed income'][0]), 'deficit');
+  const atLimit = (household) => suggest({ ...CASES['T7 costs exceed income'][0], household, children: 0 });
+  assert.equal(atLimit(6000), 'home');
+  assert.equal(atLimit(6000.01), 'deficit');
+});
+
 test('suggestion applies the first matching rule', () => {
   const rule = (a, b) => suggest(input(a, b, '5000/0/0'));
-  assert.deepEqual(rule('7000/100/0/7000/0', '3600/60/100/6000/0'), { rule: 'home', methods: ['homeAdjusted'] });
+  assert.equal(rule('7000/100/0/7000/0', '3600/60/100/6000/0'), 'home');
   // Part-time for the home wins even when the incomes are equal.
-  assert.equal(rule('5000/80/5/6000/0', '5000/100/0/5000/0').rule, 'home');
+  assert.equal(rule('5000/80/5/6000/0', '5000/100/0/5000/0'), 'home');
   // A home share entered at a full working rate does not count.
-  assert.equal(rule('7000/100/100/7000/0', '3600/60/0/6000/0').rule, 'different');
-  assert.deepEqual(rule('5000/100/0/5000/0', '4500/100/0/4500/0'), { rule: 'close', methods: ['equalSplit', 'proRata'] });
-  assert.deepEqual(rule('4499/100/0/4499/0', '5000/100/0/5000/0'), { rule: 'different', methods: ['proRata'] });
+  assert.equal(rule('7000/100/100/7000/0', '3600/60/0/6000/0'), 'different');
+  assert.equal(rule('5000/100/0/5000/0', '4500/100/0/4500/0'), 'close');
+  assert.equal(rule('4499/100/0/4499/0', '5000/100/0/5000/0'), 'different');
 });

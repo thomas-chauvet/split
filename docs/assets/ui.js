@@ -148,6 +148,7 @@ function showErrors() {
   const outdated = hasErrors();
   setMessage('outdated', outdated ? t('notice.outdated') : '');
   byId('results').classList.toggle('is-outdated', outdated);
+  if (outdated) setMessage('live-result', t('notice.outdated'));
   if (outdated) announce(t('notice.outdated'));
 }
 
@@ -202,7 +203,7 @@ function renderMethod(tag, className, headingTag, key, result, scale) {
 }
 
 function renderSuggestion(input) {
-  const { rule } = suggest(input);
+  const rule = suggest(input);
   const lines = [element('p', 'suggestion-main', t(`suggest.${rule}`))];
   if (rule === 'home') lines.push(element('p', '', t(`suggest.home.${shown.status}`)));
   byId('suggestion').replaceChildren(...lines);
@@ -214,6 +215,7 @@ function renderResults() {
   byId('results-body').hidden = !result;
   if (!result) {
     setMessage('notice', t('notice.noIncome'));
+    setMessage('live-result', t('notice.noIncome'));
     announce(t('notice.noIncome'));
     return;
   }
@@ -221,6 +223,10 @@ function renderResults() {
   const status = affordability(result);
   const notice = status === 'ok' ? '' : t(`notice.${status}`);
   setMessage('notice', notice);
+  setMessage('live-result', notice || t('result.jump', {
+    method: t('method.homeAdjusted'),
+    people: PARTNERS.map((p) => `${displayName(p)}\u00a0${formatMoney(result.homeAdjusted.left[p])}`).join(', '),
+  }));
   byId('totals').textContent = t('result.totals', {
     costs: formatMoney(result.costs), balance: formatMoney(result.balance),
   });

@@ -38,11 +38,12 @@ export function affordability(result) {
   return a + b > result.balance ? 'pension' : 'ok';
 }
 
-/** Suggested method: the first matching rule wins. */
-export function suggest({ a, b }) {
+/** Rule behind the suggested method: the first match wins. No method is suggested for dividing a deficit. */
+export function suggest({ a, b, household, children = 0, perChild = 0 }) {
+  if (household + children * perChild > a.income + b.income) return 'deficit';
   const worksForHome = (p) => p.workRate < 100 && p.homeShare > 0;
-  if (worksForHome(a) || worksForHome(b)) return { rule: 'home', methods: ['homeAdjusted'] };
+  if (worksForHome(a) || worksForHome(b)) return 'home';
   const [low, high] = [a.income, b.income].sort((x, y) => x - y);
-  if (low * 10 >= high * 9) return { rule: 'close', methods: ['equalSplit', 'proRata'] };
-  return { rule: 'different', methods: ['proRata'] };
+  if (low * 10 >= high * 9) return 'close';
+  return 'different';
 }

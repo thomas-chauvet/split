@@ -64,8 +64,10 @@ Choices made where the brief left room:
 - **All bars share one scale**, so lengths compare across methods.
 - **The status also highlights a column** in the marriage and cohabitation table.
 - **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
+- **No method is suggested when shared costs exceed income.** This rule comes before the three in the brief.
+- **On narrow screens, the result of method 5 stays visible at the bottom of the form** and links to the full results.
 - **The formula of method 5 is explained in words**, in addition to the content in the brief.
 
 ### Known behaviour of the formulas
 
-When shared costs exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, and the page shows a warning that costs exceed income.
+When shared costs exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, but the page then suggests no method.

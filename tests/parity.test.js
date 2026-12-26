@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { METHODS } from '../docs/assets/calc.js';
 import { FIELDS } from '../docs/assets/state.js';
 import { STRINGS } from '../docs/assets/strings.js';
 
@@ -34,6 +35,13 @@ test('strings have the same keys and placeholders in both languages', () => {
   for (const key of Object.keys(STRINGS.en)) {
     const placeholders = (text) => all(text, /\{(\w+)\}/g).sort();
     assert.deepEqual(placeholders(STRINGS.fr[key]), placeholders(STRINGS.en[key]), key);
+  }
+});
+
+test('method names match between the pages and the runtime strings', () => {
+  for (const [lang, html] of Object.entries(pages)) {
+    const names = METHODS.map((key, i) => `${i + 1}. ${STRINGS[lang][`method.${key}`]}`);
+    assert.deepEqual(all(html, /<h3>(\d\. [^<]+)<\/h3>/g), names);
   }
 });
 
