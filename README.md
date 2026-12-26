@@ -75,6 +75,7 @@ Choices made where the brief left room:
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
 - **A share link cannot be created while a field is invalid**, because it would not match what is on screen.
+- **What each person pays and has left are shown as two equal figures**, each with its own label. The bar sits under the amount left, because it shows only that.
 - **All bars share one scale**, so lengths compare across methods.
 - **The status also highlights a column** in the marriage and cohabitation table.
 - **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
