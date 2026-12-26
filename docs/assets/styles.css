@@ -179,7 +179,9 @@ main > section ol.steps { max-width: 44rem; padding: 0; list-style: none; }
 .swatch.gap { border: 2px dashed var(--b); }
 .steps .keys { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.25rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .sum { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.fold > :is(p, ul) { max-width: 44rem; }
+.fold > :is(p, ul, ol) { max-width: 44rem; }
+#tax-estimate { margin: 1.5rem 0 0.5rem; }
+#tax-estimate + p { margin-bottom: 0.75rem; }
 .field details ol { margin: 0; padding-left: 1.4rem; font-size: 0.9375rem; }
 
 /* Tables: one block per row on phones, regular table on wider screens. */
