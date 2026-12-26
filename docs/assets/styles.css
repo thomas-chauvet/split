@@ -153,6 +153,26 @@ main #comparison { padding: 0; margin-top: 0.75rem; list-style: none; border-top
 .method h3 { margin: 0 0 0.35rem; font-size: 1.125rem; }
 dt { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }
 
+/* Worked examples. Dashed outlines mean money that is missing or given up. */
+.steps { display: grid; gap: 1rem; margin-top: 0.75rem; counter-reset: step; }
+main > section ol.steps { max-width: 44rem; padding: 0; list-style: none; }
+.steps > li { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); counter-increment: step; }
+.steps h4::before { content: counter(step) ". "; }
+.steps h4 + p { margin-top: 0.4rem; }
+.flow-title, h4 + .flow-title { margin-top: 0.75rem; font-size: 0.9375rem; }
+.flow { display: block; width: 100%; height: 1.5rem; margin-top: 0.3rem; padding: 1px; overflow: visible; }
+.flow rect { stroke: var(--surface); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.flow .gap { fill: var(--surface); stroke: var(--b); stroke-dasharray: 5 4; }
+.fill-a { fill: var(--a); background: var(--a); }
+.fill-b { fill: var(--b); background: var(--b); }
+.fill-costs { fill: #7b8690; background: #7b8690; }
+.fill-rest { fill: #cfd6dc; background: #cfd6dc; }
+.swatch.gap { border: 2px dashed var(--b); }
+.steps .keys { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.25rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.sum { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+#methods > div > :is(p, ul) { max-width: 44rem; }
+details ol { margin: 0; padding-left: 1.4rem; font-size: 0.9375rem; }
+
 /* Tables: one block per row on phones, regular table on wider screens. */
 table { width: 100%; border-collapse: collapse; }
 caption { padding: 0.5rem 0; color: var(--muted); font-size: 0.875rem; text-align: left; }

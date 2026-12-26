@@ -174,7 +174,13 @@ function paymentText(partner, pays, income) {
   return t('result.paysShare', { amount: formatMoney(pays), percent: formatNumber((pays / income) * 100) });
 }
 
-function renderPerson(partner, method, scale) {
+/** What happens to the part of the pension gap that is due to the home. Null when there is none. */
+function pensionText(saved, gap) {
+  if (saved > 0) return t('result.savings', { amount: formatMoney(saved) });
+  return gap > 0 ? t('result.gap', { amount: formatMoney(gap) }) : null;
+}
+
+function renderPerson(partner, method, scale, gap) {
   const left = method.left[partner];
   const name = element('p', 'person-name', [element('span', 'swatch'), displayName(partner)]);
   const lines = [
@@ -185,8 +191,9 @@ function renderPerson(partner, method, scale) {
   if (whole(left) < 0) lines.push(element('p', 'person-warning', t('result.negative')));
   lines.push(
     element('p', 'person-detail', paymentText(partner, method.pays[partner], shown[`${partner}.income`])),
-    element('p', 'person-detail', t('result.savings', { amount: formatMoney(method.savings[partner]) })),
   );
+  const pension = pensionText(method.savings[partner], gap);
+  if (pension) lines.push(element('p', 'person-detail', pension));
   return element('div', `person person-${partner}`, lines);
 }
 
@@ -198,7 +205,7 @@ function renderMethod(tag, className, headingTag, key, result, scale) {
       element(headingTag, '', methodTitle(key)),
       element('p', 'small', t(`rule.${key}`)),
     ]),
-    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale))),
+    element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.proRataPension.savings[p]))),
   ]);
 }
 

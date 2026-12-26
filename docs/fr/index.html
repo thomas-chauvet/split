@@ -150,7 +150,13 @@
               <p class="error" id="a-pensionGap-error" hidden></p>
               <details>
                 <summary>Où trouver ce montant&nbsp;?</summary>
-                <p>Comparez vos certificats de prévoyance aux deux taux de travail. La valeur par défaut n'est qu'un exemple.</p>
+                <p>L'argent qui n'est plus versé chaque mois pour la retraite de cette personne à cause du temps partiel. Pour le trouver&nbsp;:</p>
+                <ol>
+                  <li>Demandez à la caisse de pension les cotisations d'épargne annuelles à 100&nbsp;% et au taux actuel. Comptez ensemble la part de l'employé et celle de l'employeur.</li>
+                  <li>Soustrayez la seconde de la première.</li>
+                  <li>Divisez par 12.</li>
+                </ol>
+                <p>Indiquez le montant entier. Le site applique lui-même la part consacrée au foyer. La valeur par défaut n'est qu'un exemple. <a href="#pension">Voir étape par étape</a></p>
               </details>
             </div>
           </fieldset>
@@ -219,7 +225,13 @@
               <p class="error" id="b-pensionGap-error" hidden></p>
               <details>
                 <summary>Où trouver ce montant&nbsp;?</summary>
-                <p>Comparez vos certificats de prévoyance aux deux taux de travail. La valeur par défaut n'est qu'un exemple.</p>
+                <p>L'argent qui n'est plus versé chaque mois pour la retraite de cette personne à cause du temps partiel. Pour le trouver&nbsp;:</p>
+                <ol>
+                  <li>Demandez à la caisse de pension les cotisations d'épargne annuelles à 100&nbsp;% et au taux actuel. Comptez ensemble la part de l'employé et celle de l'employeur.</li>
+                  <li>Soustrayez la seconde de la première.</li>
+                  <li>Divisez par 12.</li>
+                </ol>
+                <p>Indiquez le montant entier. Le site applique lui-même la part consacrée au foyer. La valeur par défaut n'est qu'un exemple. <a href="#pension">Voir étape par étape</a></p>
               </details>
             </div>
           </fieldset>
@@ -242,7 +254,7 @@
               <div id="suggestion"></div>
             </div>
             <h4>Les cinq méthodes comparées</h4>
-            <p class="small">Les barres montrent l'argent qui reste à chacun. Les paiements comprennent l'épargne de prévoyance des méthodes 4 et 5.</p>
+            <p class="small">Les barres montrent l'argent qui reste à chacun. Dans les méthodes 4 et 5, les paiements comprennent le montant mis de côté pour la prévoyance. <a href="#pension">Qu'est-ce que la perte de prévoyance&nbsp;?</a></p>
             <ol id="comparison"></ol>
           </div>
           <div id="actions">
@@ -326,8 +338,76 @@
           </dl>
         </article>
       </div>
-      <h3>Comment fonctionne la méthode 5</h3>
-      <p>Le revenu abandonné pour le foyer est le revenu à 100&nbsp;% moins le revenu actuel, multiplié par la part de temps consacrée au foyer. Les charges et l'épargne de prévoyance sont payées d'abord. Le reste est réparti en proportion de chaque revenu, augmenté du revenu abandonné pour le foyer.</p>
+      <div id="pension">
+        <h3>La perte de prévoyance, étape par étape</h3>
+        <p><strong>La perte de prévoyance est l'argent qui n'est plus versé pour la retraite d'une personne parce qu'elle travaille à temps partiel.</strong> Elle s'ajoute au salaire perdu et se fait surtout sentir à la retraite.</p>
+        <ul>
+          <li>L'employé et l'employeur cotisent tous deux à la prévoyance professionnelle (2e pilier). L'employeur paie au moins la moitié. Avec un salaire plus bas, les deux versent moins. Source&nbsp;: <a href="#s15">S15</a>.</li>
+          <li>Les cotisations baissent souvent plus vite que le salaire. Un montant fixe est d'abord déduit du salaire, et la loi ne le réduit pas en cas de temps partiel. Certaines caisses de pension le font. Source&nbsp;: <a href="#s14">S14</a>.</li>
+        </ul>
+        <p class="small">Exemple fictif&nbsp;: A travaille à 100&nbsp;%, B à 60&nbsp;%. Montants par mois.</p>
+        <ol class="steps">
+          <li>
+            <h4>Trouver la perte</h4>
+            <p class="flow-title">B à 100&nbsp;%</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-b" x="0" width="100" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-b" aria-hidden="true"></span>CHF&nbsp;650 versés</span></p>
+            <p class="flow-title">B à 60&nbsp;%</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-b" x="0" width="38.46" height="8"/><rect class="gap" x="38.46" width="61.54" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-b" aria-hidden="true"></span>CHF&nbsp;250 versés</span> <span class="key"><span class="swatch gap" aria-hidden="true"></span>CHF&nbsp;400 manquants</span></p>
+          </li>
+          <li>
+            <h4>Garder seulement la part liée au foyer</h4>
+            <p class="sum">CHF&nbsp;400 × 100&nbsp;% = <strong>CHF&nbsp;400</strong></p>
+            <p>B consacre tout le temps libéré au foyer&nbsp;: le couple partage donc toute la perte. À 50&nbsp;%, il n'en partagerait que CHF&nbsp;200.</p>
+          </li>
+          <li>
+            <h4>La mettre de côté avant de répartir le reste</h4>
+            <p class="flow-title">Les deux revenus ensemble&nbsp;: CHF&nbsp;10&nbsp;600</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-costs" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="3.77" height="8"/><rect class="fill-rest" x="69.81" width="30.19" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-costs" aria-hidden="true"></span>Charges communes CHF&nbsp;7&nbsp;000</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>Prévoyance de B CHF&nbsp;400</span> <span class="key"><span class="swatch fill-rest" aria-hidden="true"></span>Reste à répartir CHF&nbsp;3&nbsp;200</span></p>
+            <p>Les méthodes 4 et 5 font cela. Le couple place les CHF&nbsp;400 dans une épargne pour la retraite de B.</p>
+          </li>
+          <li>
+            <h4>Voir qui supporte la perte</h4>
+            <p class="flow-title">Méthodes 1, 2 et 3&nbsp;: rien n'est mis de côté</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="gap" x="0" width="100" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch gap" aria-hidden="true"></span>B perd CHF&nbsp;400</span></p>
+            <p class="flow-title">Méthode 4&nbsp;: partage au prorata des revenus</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="33.96" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A paie CHF&nbsp;264</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B paie CHF&nbsp;136</span></p>
+            <p class="flow-title">Méthode 5&nbsp;: le revenu abandonné pour le foyer compte aussi</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="53.85" height="8"/><rect class="fill-b" x="53.85" width="46.15" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A paie CHF&nbsp;215</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B paie CHF&nbsp;185</span></p>
+          </li>
+        </ol>
+      </div>
+      <div id="method-5-steps">
+        <h3>La méthode 5, étape par étape</h3>
+        <p>La méthode 5 compte le revenu abandonné pour le foyer comme s'il avait été gagné. L'exemple est le même.</p>
+        <ol class="steps">
+          <li>
+            <h4>Calculer le revenu que B abandonne pour le foyer</h4>
+            <p>(Revenu à 100&nbsp;% − revenu actuel) × part consacrée au foyer</p>
+            <p class="sum">(CHF&nbsp;6&nbsp;000 − CHF&nbsp;3&nbsp;600) × 100&nbsp;% = <strong>CHF&nbsp;2&nbsp;400</strong></p>
+          </li>
+          <li>
+            <h4>L'ajouter au revenu de B</h4>
+            <p class="flow-title">A</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="100" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>Revenu CHF&nbsp;7&nbsp;000</span></p>
+            <p class="flow-title">B</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-b" x="0" width="51.43" height="8"/><rect class="gap" x="51.43" width="34.29" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-b" aria-hidden="true"></span>Revenu CHF&nbsp;3&nbsp;600</span> <span class="key"><span class="swatch gap" aria-hidden="true"></span>Abandonné CHF&nbsp;2&nbsp;400</span></p>
+          </li>
+          <li>
+            <h4>Répartir le reste dans les mêmes proportions</h4>
+            <p class="flow-title">7&nbsp;000 pour 6&nbsp;000, appliqué à CHF&nbsp;3&nbsp;200</p>
+            <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="53.85" height="8"/><rect class="fill-b" x="53.85" width="46.15" height="8"/></svg>
+            <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A garde CHF&nbsp;1&nbsp;723</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B garde CHF&nbsp;1&nbsp;477</span></p>
+          </li>
+        </ol>
+      </div>
       <p><strong>La méthode 5 est une construction propre à ce site. Aucune étude ne l'a validée.</strong></p>
     </section>
 
@@ -467,6 +547,7 @@
         <ul>
           <li>La part consacrée au foyer ne couvre que le temps libéré par le temps partiel, pas les soirées ni les week-ends.</li>
           <li>Le revenu à 100&nbsp;% est une estimation.</li>
+          <li>La perte de prévoyance ne couvre que la prévoyance professionnelle, pas l'AVS.</li>
           <li>L'épargne, les biens, les dettes, les prestations et les effets sur la carrière ne sont pas pris en compte.</li>
           <li>La méthode suggérée est une opinion.</li>
         </ul>
@@ -492,6 +573,8 @@
           <li id="s11"><span class="source-id">S11</span> <a href="https://www.raiffeisen.ch/content/dam/www/rch/pdf/privatkunden/vorsorgen-und-absichern/merkblaetter/merkblatt-konkubinat-fr.pdf" rel="noopener noreferrer">Raiffeisen, fiche sur le concubinage</a></li>
           <li id="s12"><span class="source-id">S12</span> <a href="https://www.raiffeisen.ch/magazine/fr/prevoyance/concubinage.html" rel="noopener noreferrer">Raiffeisen, article sur les couples non mariés</a></li>
           <li id="s13"><span class="source-id">S13</span> <a href="https://www.ahv-iv.ch/fr/Nouvelles-Infos/post/reduziertes-arbeitspensum-und-weiterbildung" rel="noopener noreferrer">Centre d'information AVS/AI (2019), temps partiel et bonifications</a></li>
+          <li id="s14"><span class="source-id">S14</span> <a href="https://faq.bsv.admin.ch/fr/prevoyance-professionnelle-et-3e-pilier/que-se-passe-t-il-si-je-travaille-temps-partiel" rel="noopener noreferrer">Office fédéral des assurances sociales, temps partiel et prévoyance professionnelle (montants 2026)</a></li>
+          <li id="s15"><span class="source-id">S15</span> <a href="https://www.ch.ch/fr/retraite/prevoyance-vieillesse/prevoyance-professionnelle-2e-pilier/" rel="noopener noreferrer">ch.ch, le deuxième pilier</a></li>
         </ul>
       </div>
     </section>

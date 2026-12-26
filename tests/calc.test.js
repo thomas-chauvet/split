@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { METHODS, affordability, simulate, suggest } from '../docs/assets/calc.js';
 
 const partner = (text) => {
@@ -96,4 +97,23 @@ test('suggestion applies the first matching rule', () => {
   assert.equal(rule('7000/100/100/7000/0', '3600/60/0/6000/0'), 'different');
   assert.equal(rule('5000/100/0/5000/0', '4500/100/0/4500/0'), 'close');
   assert.equal(rule('4499/100/0/4499/0', '5000/100/0/5000/0'), 'different');
+});
+
+test('the worked examples on both pages match the calculation', () => {
+  const values = CASES['T1 default'][0];
+  const withGap = simulate(values);
+  const withoutGap = simulate({ ...values, b: { ...values.b, pensionGap: 0 } });
+  const borne = (key, p) => withoutGap[key].left[p] - withGap[key].left[p];
+  const expected = [
+    ['A (?:pays|paie)', borne('proRataPension', 'a')], ['B (?:pays|paie)', borne('proRataPension', 'b')],
+    ['A (?:pays|paie)', borne('homeAdjusted', 'a')], ['B (?:pays|paie)', borne('homeAdjusted', 'b')],
+    ['(?:A keeps|A garde)', withGap.homeAdjusted.left.a], ['(?:B keeps|B garde)', withGap.homeAdjusted.left.b],
+  ];
+  for (const page of ['index.html', 'fr/index.html']) {
+    const html = readFileSync(new URL(`../docs/${page}`, import.meta.url), 'utf8').replace(/’|&nbsp;/g, ' ');
+    for (const [label, amount] of expected) {
+      const text = String(Math.round(amount)).replace(/\B(?=\d{3}$)/, ' ');
+      assert.match(html, new RegExp(`>${label} CHF ${text}<`), `${page}: ${label} ${text}`);
+    }
+  }
 });

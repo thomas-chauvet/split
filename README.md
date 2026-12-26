@@ -66,7 +66,9 @@ Choices made where the brief left room:
 - **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
 - **No method is suggested when shared costs, or costs plus pension savings, exceed income.** This rule comes before the three in the brief.
 - **On narrow screens, the result of method 5 stays visible at the bottom of the form** and links to the full results.
-- **The formula of method 5 is explained in words**, in addition to the content in the brief.
+- **The pension gap and method 5 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
+- **The pension explanation adds two official sources**, S14 and S15.
+- **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero.
 
 ### Known behaviour of the formulas
 
