@@ -1,6 +1,6 @@
 # split
 
-A small static website that helps a couple living in Switzerland compare four ways of sharing household costs when incomes and working rates differ. It is available in English and French.
+A small static website that helps a couple living in Switzerland compare four ways of sharing household costs when incomes and working rates differ. It is available in English and French at <https://split.chaurel.ch/>.
 
 Plain HTML, CSS and JavaScript modules: no framework, no build step, no dependency. The original brief is in [SPEC.md](SPEC.md), and later design documents are in `design/`. They stay out of `docs/`, which GitHub Pages publishes.
 
@@ -32,6 +32,14 @@ npm test
 1. Create a public GitHub repository named `split` and push to it. GitHub Free requires a public repository for Pages.
 2. In Settings, Pages, choose "Deploy from a branch", then `main` and `/docs`.
 3. Open `https://<owner>.github.io/split/` and test both languages and a share link.
+
+### Custom domain
+
+The site is served at `split.chaurel.ch`. The old `github.io` address redirects there.
+
+1. In Settings, Pages, set the custom domain to `split.chaurel.ch`. GitHub commits it to `docs/CNAME`; keep that file.
+2. In the Infomaniak DNS zone of `chaurel.ch`, add a `CNAME` record from `split` to `<owner>.github.io`, without the repository name.
+3. When the DNS check passes, tick "Enforce HTTPS". The certificate can take up to 24 hours.
 
 ## Privacy
 
