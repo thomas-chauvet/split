@@ -266,7 +266,10 @@ function renderResults() {
     return;
   }
 
-  byId('pension-empty').hidden = result.pension.a + result.pension.b > 0;
+  const hasGap = result.pension.a + result.pension.b > 0;
+  byId('pension-empty').hidden = hasGap;
+  // A hidden element still counts in a description, so the note is linked only while it shows.
+  form.elements.sharePension.setAttribute('aria-describedby', hasGap ? 'pension-help' : 'pension-help pension-empty');
   const status = affordability(result);
   const notice = status === 'ok' ? '' : t(`notice.${status}`);
   setMessage('notice', notice);
