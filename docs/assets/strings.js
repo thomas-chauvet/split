@@ -76,6 +76,9 @@ export const STRINGS = {
     'print.fullTimeIncome': 'Estimated full-time income after tax',
     'print.homeShare': 'Freed time spent on the home',
     'print.pensionGap': 'Monthly pension gap from part-time work',
+    'print.sharePension': '2nd pillar gap shared',
+    'print.yes': 'Yes',
+    'print.no': 'No',
     'print.notUsed': 'not used',
   },
   fr: {
@@ -152,6 +155,9 @@ export const STRINGS = {
     'print.fullTimeIncome': 'Revenu estimé à 100 % après impôt',
     'print.homeShare': 'Temps libéré consacré au foyer',
     'print.pensionGap': 'Perte de prévoyance liée au temps partiel',
+    'print.sharePension': 'Perte de 2e pilier partagée',
+    'print.yes': 'Oui',
+    'print.no': 'Non',
     'print.notUsed': 'non utilisé',
   },
 };

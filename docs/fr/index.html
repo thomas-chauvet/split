@@ -115,7 +115,7 @@
               </div>
               <p class="error" id="a-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="a">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les trois réglages suivants ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
+            <p class="small full-rate-note" data-full-rate="a">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les réglages ci-dessous ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
             <div class="field" data-field="a.fullTimeIncome">
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>&nbsp;: revenu estimé à 100&nbsp;% après impôt</label>
               <div class="control money">
@@ -191,7 +191,7 @@
               </div>
               <p class="error" id="b-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="b">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les trois réglages suivants ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
+            <p class="small full-rate-note" data-full-rate="b">À 100&nbsp;%, aucun temps n'est libéré&nbsp;: les réglages ci-dessous ne changent donc pas les résultats. Baissez le taux de travail pour les utiliser.</p>
             <div class="field" data-field="b.fullTimeIncome">
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>&nbsp;: revenu estimé à 100&nbsp;% après impôt</label>
               <div class="control money">
@@ -248,8 +248,14 @@
           <p id="notice" class="notice" hidden></p>
           <div id="print-inputs" class="print-only"></div>
           <div id="results-body">
+            <div id="pension-choice">
+              <label><input type="checkbox" name="sharePension" value="yes" form="inputs" aria-describedby="pension-help" autocomplete="off"> Partager la perte de 2e pilier dans toutes les méthodes</label>
+              <p id="pension-help" class="small">Compte la prévoyance perdue pour le foyer comme une charge commune. Les paiements comprennent alors le montant mis de côté. <a href="#pension">Qu'est-ce que la perte de prévoyance&nbsp;?</a></p>
+              <p id="pension-empty" class="small" hidden>Il n'y a pas de perte à partager avec ces chiffres&nbsp;: cette case ne change rien.</p>
+            </div>
+            <p id="pension-married" class="small" hidden>Pour les couples mariés, le 2e pilier accumulé pendant le mariage est en principe partagé à parts égales en cas de divorce. Il n'est donc pas compté ici. Le temps partiel réduit quand même votre prévoyance totale. Source&nbsp;: <a href="#s8">S8</a>.</p>
             <p id="totals"></p>
-            <p class="small">Les barres montrent l'argent qui reste à chacun. Dans les méthodes 4 et 5, les paiements comprennent le montant mis de côté pour la prévoyance. <a href="#pension">Qu'est-ce que la perte de prévoyance&nbsp;?</a></p>
+            <p class="small">Les barres montrent l'argent qui reste à chacun.</p>
             <p id="calc-note" class="small">Chaque méthode a un volet avec son calcul complet, fait avec vos chiffres. Modifiez un chiffre dans le formulaire et chaque étape s'actualise. Vérifiez d'abord la part consacrée au foyer et la perte de prévoyance, utilisées dans les méthodes 4 et 5, puis le revenu à 100&nbsp;%, une estimation utilisée dans la méthode 5.</p>
             <ol id="comparison"></ol>
           </div>

@@ -1,6 +1,6 @@
 // Field definitions, defaults, validation and share-link encoding. No DOM access.
 
-const LINK_VERSION = '1';
+const LINK_VERSION = '2';
 
 const money = (max, initial) => ({ type: 'money', min: 0, max, initial });
 const rate = (initial) => ({ type: 'percent', min: 0, max: 100, step: 5, initial });
@@ -10,6 +10,7 @@ export const FIELDS = {
   children: { type: 'count', min: 0, max: 6, step: 1, initial: 1 },
   household: money(50000, 5000),
   perChild: money(20000, 2000),
+  sharePension: { type: 'choice', options: ['no', 'yes'], initial: 'no' },
   'a.income': money(100000, 7000),
   'a.workRate': rate(100),
   'a.fullTimeIncome': money(100000, 7000),
@@ -61,7 +62,10 @@ export function estimateIsEdited(values, partner) {
   return values[`${partner}.fullTimeIncome`] !== derived;
 }
 
-/** Converts the flat field values to the input of simulate(). */
+/**
+ * Converts the flat field values to the input of simulate().
+ * Married couples never share the pension gap: a divorce splits the 2nd pillar in principle.
+ */
 export function toSimulation(values) {
   const partner = (p) => ({
     income: values[`${p}.income`],
@@ -71,7 +75,8 @@ export function toSimulation(values) {
     pensionGap: values[`${p}.pensionGap`],
   });
   const { household, children, perChild } = values;
-  return { a: partner('a'), b: partner('b'), household, children, perChild };
+  const sharePension = values.sharePension === 'yes' && values.status === 'cohabiting';
+  return { a: partner('a'), b: partner('b'), household, children, perChild, sharePension };
 }
 
 /** Fragment content without the leading '#'. Only known fields are written, so names never are. */
