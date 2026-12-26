@@ -130,16 +130,15 @@ button:hover { text-decoration: underline; }
 .person { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1rem; }
 .person p { margin: 0; }
 .person-name { grid-column: 1 / -1; font-weight: 600; }
-.figure { padding: 0.5rem 0.75rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.figure { container-type: inline-size; padding: 0.5rem 0.75rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .figure-label { font-size: 0.9375rem; font-weight: 500; }
-.figure-amount { font-size: 1.375rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+/* The size follows the box, so a long amount stays on one line. */
+.figure-amount { font-size: min(1.375rem, 12.5cqi); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .person-detail { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .person-warning { grid-column: 1 / -1; color: var(--warn); font-size: 0.9375rem; font-weight: 550; }
-/* Phones: room for negative amounts and tens of thousands on one line. */
 @media screen and (max-width: 29.99rem) {
   .person { column-gap: 0.5rem; }
   .figure { padding-inline: 0.5rem; }
-  .figure-amount { font-size: min(1.1875rem, 5.2vw); }
 }
 .bar { position: relative; height: 0.75rem; margin-top: 0.4rem; }
 .bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 0 3px 3px 0; transition: width 150ms, left 150ms; }
@@ -290,7 +289,7 @@ main > section ul.sources { padding: 0; }
   .person { gap: 1pt 2mm; }
   .figure { padding: 2pt 4pt 3pt; border: 0.5pt solid #888; }
   .figure-label { font-size: 8pt; }
-  .figure-amount { font-size: 11pt; }
+  .figure-amount { font-size: min(11pt, 12.5cqi); }
   .person-warning { color: #000; font-size: 8pt; }
   .bar { height: 7pt; margin-top: 2pt; }
   .bar-zero { width: 0; border-left: 0.75pt solid #000; }
