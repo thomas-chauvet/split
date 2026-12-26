@@ -4,7 +4,7 @@
 import { METHODS, affordability, simulate } from './calc.js';
 import { explain } from './explain.js';
 import {
-  DEFAULTS, FIELDS, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
+  DEFAULTS, FIELDS, cleanName, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
 } from './state.js';
 import { translate } from './strings.js';
 
@@ -16,6 +16,7 @@ const byId = (id) => document.getElementById(id);
 const PARTNERS = ['a', 'b'];
 const PART_TIME_FIELDS = ['fullTimeIncome', 'homeShare', 'pensionGap'];
 const MESSAGE_DELAY = 500;
+const COPIED_DELAY = 2000;
 
 const form = byId('inputs');
 
@@ -45,9 +46,8 @@ function formatExact(value) {
 }
 const formatMoney = (value) => `CHF\u00a0${formatNumber(value)}`;
 
-function displayName(partner) {
-  return form.elements[`${partner}.name`].value.trim().slice(0, 20) || partner.toUpperCase();
-}
+const typedName = (partner) => cleanName(form.elements[`${partner}.name`].value);
+const displayName = (partner) => typedName(partner) || partner.toUpperCase();
 
 function element(tag, className, content = []) {
   const node = document.createElement(tag);
@@ -367,36 +367,41 @@ function update() {
 
 // ---------- Share ----------
 
-function shareUrl() {
-  return `${location.origin}${location.pathname}#${encodeShare(shown)}`;
-}
+const shareFragment = () => `#${encodeShare(shown, { a: typedName('a'), b: typedName('b') })}`;
 
 function showShareStatus(text) {
   byId('share-status').textContent = text;
   announce(text);
 }
 
+/** Returns whether the browser allowed the copy. If not, selects the link so that the user can copy it. */
+async function copyShareLink() {
+  const field = byId('share-link');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    showShareStatus(t('share.copied'));
+    return true;
+  } catch {
+    field.focus();
+    field.select();
+    showShareStatus(t('share.manual'));
+    return false;
+  }
+}
+
 async function createShareLink() {
   const panel = byId('share-panel');
   const ready = !hasErrors();
   panel.hidden = false;
-  for (const node of panel.querySelectorAll('label, input')) node.hidden = !ready;
+  for (const node of panel.querySelectorAll('label, input, #share-copy')) node.hidden = !ready;
   byId('share-native').hidden = !ready || !navigator.share;
   if (!ready) {
     showErrors();
     showShareStatus(t('share.blocked'));
     return;
   }
-  const field = byId('share-link');
-  field.value = shareUrl();
-  try {
-    await navigator.clipboard.writeText(field.value);
-    showShareStatus(t('share.copied'));
-  } catch {
-    field.focus();
-    field.select();
-    showShareStatus(t('share.manual'));
-  }
+  byId('share-link').value = `${location.origin}${location.pathname}${shareFragment()}`;
+  await copyShareLink();
 }
 
 /** Loads a share link from the address bar, then removes the figures from it. */
@@ -404,6 +409,10 @@ function readAddress() {
   const link = decodeShare(location.hash);
   if (link.kind === 'none') return false;
   history.replaceState(null, '', location.pathname + location.search);
+  if (link.kind === 'ok') {
+    for (const partner of PARTNERS) form.elements[`${partner}.name`].value = link.names[partner];
+    renderNames();
+  }
   loadValues(link.kind === 'ok' ? link.values : DEFAULTS);
   const message = t(link.kind === 'ok' ? 'link.loaded' : 'link.invalid');
   setMessage('link-message', message);
@@ -452,17 +461,28 @@ form.addEventListener('click', ({ target }) => {
 byId('print').addEventListener('click', () => window.print());
 window.addEventListener('beforeprint', renderPrintDate);
 byId('share').addEventListener('click', createShareLink);
+
+// The status may already say "copied", so the button itself confirms each press.
+const copyButton = byId('share-copy');
+const copyLabel = copyButton.textContent;
+let copyTimer;
+copyButton.addEventListener('click', async () => {
+  if (!await copyShareLink()) return;
+  copyButton.textContent = t('share.copiedShort');
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyButton.textContent = copyLabel; }, COPIED_DELAY);
+});
 byId('share-link').addEventListener('focus', ({ target }) => target.select());
 byId('share-native').addEventListener('click', () => {
   // Rejection means that the user closed the share sheet.
   navigator.share({ title: document.title, url: byId('share-link').value }).catch(() => {});
 });
 
-// The other page reads the figures from its fragment, then clears it.
+// The other page reads the figures and names from its fragment, then clears it.
 const languageSwitch = byId('language-switch');
 const languageTarget = languageSwitch.getAttribute('href');
 const passFigures = () => {
-  languageSwitch.href = `${languageTarget}#${encodeShare(shown)}`;
+  languageSwitch.href = languageTarget + shareFragment();
   setTimeout(() => { languageSwitch.href = languageTarget; }, 0);
 };
 languageSwitch.addEventListener('click', passFigures);

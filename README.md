@@ -45,8 +45,8 @@ The site is served at `split.chaurel.ch`. The old `github.io` address redirects 
 ## Privacy
 
 - Everything is calculated in the browser. The site uses no cookie, browser storage, analytics or external request, and a content security policy enforces the last point.
-- Figures leave the page only in a share link that the user creates. They are in the URL fragment, which browsers do not send to the server. First names are never included.
-- After a link is opened, the figures are removed from the address bar. The browser's own history may still have recorded the link.
+- Figures and first names leave the page only in a share link that the user creates. They are in the URL fragment, which browsers do not send to the server.
+- After a link is opened, the figures and names are removed from the address bar. The browser's own history may still have recorded the link.
 - GitHub logs visitors' IP addresses for security purposes on GitHub Pages. The privacy text on the site says so.
 
 ## Update content
@@ -63,7 +63,7 @@ The site is served at `split.chaurel.ch`. The old `github.io` address redirects 
 Choices made where the brief left room:
 
 - **Share links must be complete.** A link with a missing or unreadable value is rejected as a whole, so shared figures never mix with example figures. Out-of-range values are clamped, and rates snap to the nearest 5 %.
-- **Switching language drops first names**, because it uses the same fragment as a share link.
+- **Share links include the first names that are filled in**, unlike the brief, so that the reader sees who is who. The warning next to the button says so. Names are optional in a link, so links created without them still load. Switching language uses the same fragment, so it keeps names too.
 - **An estimate counts as edited after loading a link** when it differs from the value derived from income and working rate.
 - **The full-time estimate is limited to 100000**, the maximum of its field.
 - **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
