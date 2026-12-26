@@ -202,6 +202,14 @@ main > section ol.steps { max-width: 44rem; padding: 0; list-style: none; }
 .branches .box { margin: 0; border-top: 4px solid var(--ink); }
 @media (min-width: 48rem) { #overview .branches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+#how-to { margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+#how-to h4 { margin-top: 1.25rem; }
+#how-to h4 + :is(p, ol) { margin-top: 0.4rem; }
+#how-to ol { max-width: 44rem; }
+.checklist { max-width: 44rem; padding-bottom: 0.5rem; }
+.checklist label { display: flex; align-items: flex-start; gap: 0.6rem; min-height: 2.75rem; padding: 0.6rem 0; }
+.checklist input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; accent-color: var(--ink); }
+
 /* Tables: one block per row on phones, regular table on wider screens. */
 table { width: 100%; border-collapse: collapse; }
 caption { padding: 0.5rem 0; color: var(--muted); font-size: 0.875rem; text-align: left; }
@@ -245,7 +253,7 @@ main > section ul.sources { padding: 0; }
 @media print {
   body { background: #fff; color: #000; font-size: 9pt; line-height: 1.3; }
   .print-only { display: block; }
-  .skip-link, nav, #language-switch, #simulator-title, #script-note, #link-message, #inputs, #actions, #live, #calc-note, #pension-choice,
+  .skip-link, nav, #language-switch, #simulator-title, #how-to, #script-note, #link-message, #inputs, #actions, #live, #calc-note, #pension-choice,
   #methods, #switzerland, #research, #guide, #limits-title, #privacy, #sources { display: none !important; }
   .site-header, main { max-width: none; padding: 0; }
   main > section, main > section + section { padding: 0; border: 0; }
