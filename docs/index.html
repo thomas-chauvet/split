@@ -47,28 +47,28 @@
         <summary><h3>How to use this site</h3></summary>
         <p>Gather these numbers, enter them in the simulator, then choose the result you both find fair.</p>
         <h4>Numbers you need</h4>
-        <p>All amounts are in CHF per month. Divide yearly amounts by 12. Ticks are not saved.</p>
-        <fieldset class="checklist">
-          <legend>Your household</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Number of children</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Shared costs without the children: housing, food, shared holidays</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Costs per child, including childcare and the child's insurance. With several children, use the average.</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Each partner</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Income after social contributions and tax. If you do not know your tax, <a href="#tax-estimate">estimate it</a>.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Working rate, to the nearest 5&nbsp;%</span></label>
-        </fieldset>
-        <fieldset class="checklist">
-          <legend>Only for part-time work</legend>
-          <label><input type="checkbox" autocomplete="off"> <span>Full-time income after tax, if you know it. Otherwise the site estimates it.</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Home share: how much of the time freed by part-time work goes to children and housework</span></label>
-          <label><input type="checkbox" autocomplete="off"> <span>Pension gap, if you are not married. <a href="#pension">See what it is</a>, then ask the pension fund for the figures.</span></label>
-        </fieldset>
+        <p>All amounts are in CHF per month. Divide yearly amounts by 12.</p>
+        <h5>Your household</h5>
+        <ul>
+          <li>Number of children</li>
+          <li>Shared costs without the children: housing, food, shared holidays</li>
+          <li>Costs per child, including childcare and the child's insurance, minus the family allowance. With several children, use the average.</li>
+        </ul>
+        <h5>Each partner</h5>
+        <ul>
+          <li>Income after social contributions and tax. If you do not know your tax, <a href="#tax-estimate">estimate it</a>.</li>
+          <li>Working rate, to the nearest 5&nbsp;%</li>
+        </ul>
+        <h5>Only for part-time work</h5>
+        <ul>
+          <li>Full-time income after tax, if you know it. Otherwise the site estimates it.</li>
+          <li>Home share: how much of the time freed by part-time work goes to children and housework</li>
+          <li>Pension gap, if you are not married. <a href="#pension">See what it is</a>, then ask the pension fund for the figures.</li>
+        </ul>
         <h4>Steps</h4>
         <ol>
           <li>Replace all the example figures with yours. Start with the household, then fill in A and B, one partner each.</li>
-          <li>For part-time work, check the full-time income and the home share. If you do not know the pension gap, enter 0 to remove the example figure.</li>
+          <li>For part-time work, more fields appear. Check the full-time income and the home share. If you do not know the pension gap, enter 0 to remove the example figure.</li>
           <li>If you are not married, decide whether to tick the 2nd pillar box above the results. It treats the pension lost to home time as a shared cost.</li>
           <li>Compare what each person pays and has left. Open a calculation to see every step.</li>
           <li>Choose a method together. <a href="#methods">See when each one fits</a>.</li>
@@ -138,7 +138,7 @@
               <p class="error" id="a-income-error" hidden></p>
               <details>
                 <summary>Which income should I enter?</summary>
-                <p>Use your monthly income after social contributions and tax. If you receive one joint tax bill, subtract your share first. One simple option is to split the bill in proportion to your incomes.</p>
+                <p>Take your yearly pay after social contributions, including any 13th salary. Subtract your yearly tax and divide by 12. Leave out family allowances: subtract them from the costs per child instead. If you receive one joint tax bill, subtract only your share. One simple option is to split the bill in proportion to your incomes.</p>
                 <p>Use your real tax bill, including any reduction for your child. It is already counted here, so do not add it again.</p>
                 <p>If you do not know your tax, <a href="#tax-estimate">estimate it in a few steps</a>.</p>
               </details>
@@ -152,7 +152,6 @@
               </div>
               <p class="error" id="a-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="a">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="a.fullTimeIncome">
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>: estimated full-time income after tax</label>
               <div class="control money">
@@ -216,7 +215,7 @@
               <p class="error" id="b-income-error" hidden></p>
               <details>
                 <summary>Which income should I enter?</summary>
-                <p>Use your monthly income after social contributions and tax. If you receive one joint tax bill, subtract your share first. One simple option is to split the bill in proportion to your incomes.</p>
+                <p>Take your yearly pay after social contributions, including any 13th salary. Subtract your yearly tax and divide by 12. Leave out family allowances: subtract them from the costs per child instead. If you receive one joint tax bill, subtract only your share. One simple option is to split the bill in proportion to your incomes.</p>
                 <p>Use your real tax bill, including any reduction for your child. It is already counted here, so do not add it again.</p>
                 <p>If you do not know your tax, <a href="#tax-estimate">estimate it in a few steps</a>.</p>
               </details>
@@ -230,7 +229,6 @@
               </div>
               <p class="error" id="b-workRate-error" hidden></p>
             </div>
-            <p class="small full-rate-note" data-full-rate="b">At 100&nbsp;%, no time is freed, so this person's settings below do not change the results. Lower the working rate to use them.</p>
             <div class="field" data-field="b.fullTimeIncome">
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>: estimated full-time income after tax</label>
               <div class="control money">
@@ -295,7 +293,7 @@
             <p id="pension-married" class="small" hidden>For married couples, the 2nd pillar built up during the marriage is in principle split equally in a divorce, so it isn't counted here. Part-time work still lowers your total pension. Source: <a href="#s8">S8</a>.</p>
             <p id="totals"></p>
             <p class="small">Bars show the money each person has left.</p>
-            <p id="calc-note" class="small">Each method has a panel with its full calculation, using your figures. Change a figure in the form and every step updates. Check these first: the home share, the full-time income (an estimate used in method 4) and, if you share it, the pension gap.</p>
+            <p id="calc-note" class="small">Open a method's calculation to see every step. Method 4 depends most on the home share and the full-time income, so check those first.</p>
             <ol id="comparison"></ol>
           </div>
           <div id="actions">
@@ -325,7 +323,7 @@
             <div class="box is-entry">
               <p class="tag">You enter this</p>
               <h4>1. Income after tax, A and B</h4>
-              <p>Tax comes off first. Any tax saving for a child is already counted. The method you choose does not change your tax. <a href="#tax-estimate">Estimate your income after tax</a></p>
+              <p>Tax comes off first. Any tax saving for a child is already counted. The simulator does not recalculate tax when you compare methods. <a href="#tax-estimate">Estimate your income after tax</a></p>
             </div>
           </li>
           <li>
@@ -433,7 +431,7 @@
             <p class="flow-title">Both incomes together: CHF&nbsp;10’600</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-costs" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="3.77" height="8"/><rect class="fill-rest" x="69.81" width="30.19" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-costs" aria-hidden="true"></span>Shared costs CHF&nbsp;7’000</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B's pension CHF&nbsp;400</span> <span class="key"><span class="swatch fill-rest" aria-hidden="true"></span>Left to divide CHF&nbsp;3’200</span></p>
-            <p>With the box ticked, every method does this. The couple puts the CHF&nbsp;400 into savings for B's retirement.</p>
+            <p>With the box ticked, every method does this. The couple puts the CHF&nbsp;400 into savings for B's retirement, for example pillar 3a. With a pension fund, B can deduct up to CHF&nbsp;7’373 from taxable income in 2027. Source: <a href="#s26">S26</a>.</p>
           </li>
           <li>
             <h4>See who bears the gap</h4>
@@ -491,14 +489,17 @@
         <h4 id="tax-estimate">Estimate your income after tax</h4>
         <p>The Federal Tax Administration has a free <a href="https://www.estv.admin.ch/en/tax-calculator-calculate-taxes" rel="noopener noreferrer">tax calculator</a> for every canton and municipality. Sources: <a href="#s18">S18</a>, <a href="#s19">S19</a>.</p>
         <ol>
-          <li>Enter your municipality, your marital status, your age and your yearly income.</li>
+          <li>Enter your municipality, your marital status, your age and your yearly gross income.</li>
           <li><strong>If you are married,</strong> enter both incomes. You get one joint tax amount. Divide it between you, for example in proportion to your incomes.</li>
           <li><strong>If you live together unmarried,</strong> do one calculation per person, because the calculator covers only one person at a time.</li>
-          <li><strong>If you are unmarried with a child,</strong> enter the child only for the parent who gets the family rate. In Geneva, this is generally the one with the higher net income. For St. Gallen, see the example below. The result is approximate, because the other parent may also have deductions for the child.</li>
-          <li>Take your yearly salary after social contributions, including any 13th salary. Subtract your yearly tax and divide by 12. Enter the result in the simulator.</li>
+          <li><strong>If you are unmarried with a child,</strong> enter the child only for the parent who gets the family rate. In Geneva, this is generally the one with the higher net income. <a href="#example-st-gallen">St. Gallen</a> has other rules. The result is approximate, because the other parent may also have deductions for the child.</li>
+          <li>Take your yearly salary after social contributions, including any 13th salary but without family allowances. Subtract your yearly tax and divide by 12. Enter the result in the simulator.</li>
         </ol>
-        <p>If you already have a recent tax bill and your situation has not changed, use that instead. It is more accurate.</p>
-        <p><strong>Example, Geneva:</strong> when unmarried parents live together and no maintenance is paid, the splitting rate, which lowers the tax, generally goes to the parent with the higher net income. Most of the child's tax saving can then end up in one person's income. Source: <a href="#s15">S15</a>.</p>
+        <p>If you already have a recent tax bill and your situation has not changed, use that instead. It is more accurate. If tax is deducted from your pay at source, your net pay is already after tax.</p>
+      </details>
+      <details class="fold" id="example-geneva">
+        <summary><h3>Tax example: Geneva</h3></summary>
+        <p>When unmarried parents live together and no maintenance is paid, the splitting rate, which lowers the tax, generally goes to the parent with the higher net income. Most of the child's tax saving can then end up in one person's income. Source: <a href="#s15">S15</a>.</p>
         <table id="tax-table" role="table">
           <caption>Estimated income tax of an unmarried couple living together, in CHF per month</caption>
           <thead role="rowgroup">
@@ -512,27 +513,30 @@
           <tbody role="rowgroup">
             <tr role="row">
               <th role="rowheader" scope="row">Alex</th>
-              <td role="cell" data-label="No child">1’322</td>
-              <td role="cell" data-label="One child">532</td>
+              <td role="cell" data-label="No child">1’320</td>
+              <td role="cell" data-label="One child">530</td>
               <td role="cell" data-label="Saving">790</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Sam</th>
-              <td role="cell" data-label="No child">278</td>
-              <td role="cell" data-label="One child">83</td>
+              <td role="cell" data-label="No child">277</td>
+              <td role="cell" data-label="One child">82</td>
               <td role="cell" data-label="Saving">195</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Household</th>
-              <td role="cell" data-label="No child">1’600</td>
-              <td role="cell" data-label="One child">615</td>
+              <td role="cell" data-label="No child">1’597</td>
+              <td role="cell" data-label="One child">612</td>
               <td role="cell" data-label="Saving">985</td>
             </tr>
           </tbody>
         </table>
         <p>Alex receives CHF&nbsp;790 of the CHF&nbsp;985 saved. Income after tax already includes this saving, so the household total is right. If one income looks higher partly for this reason, you can take it into account when you choose a method.</p>
-        <p class="small">Fictional couple in the City of Geneva. Net incomes: CHF&nbsp;90’000 a year for Alex and CHF&nbsp;43’200 for Sam. Childcare: CHF&nbsp;1’000 a month. Our own estimate, with 2025 cantonal rates and 2026 federal rates. It assumes health insurance premiums of CHF&nbsp;6’000 a year per adult and CHF&nbsp;1’800 for the child, and that the parents share the child's deductions equally. Sources: <a href="#s16">S16</a>, <a href="#s17">S17</a>.</p>
-        <p><strong>Example, St. Gallen:</strong> the child deduction is never shared. For unmarried parents who live together with shared parental authority and no maintenance, it goes to the parent who mainly pays for the child, and so does the family rate. If both pay exactly half, the parent with the lower net income gets them. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>.</p>
+        <p class="small">Fictional couple in the City of Geneva. Net incomes: CHF&nbsp;90’000 a year for Alex and CHF&nbsp;43’200 for Sam. Childcare: CHF&nbsp;1’000 a month. Our own estimate, with 2026 rates. It assumes health insurance premiums of CHF&nbsp;6’000 a year per adult and CHF&nbsp;1’800 for the child, and that the parents share the child's deductions equally. Sources: <a href="#s16">S16</a>, <a href="#s17">S17</a>.</p>
+      </details>
+      <details class="fold" id="example-st-gallen">
+        <summary><h3>Tax example: St. Gallen</h3></summary>
+        <p>The child deduction is never shared. For unmarried parents who live together with shared parental authority and no maintenance, it goes to the parent who mainly pays for the child, and so does the family rate. If both pay exactly half, the parent with the lower net income gets them. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>.</p>
         <table id="tax-table-sg" role="table">
           <caption>Who gets the tax relief in St. Gallen, and what each deducts from taxable income, in CHF per year</caption>
           <thead role="rowgroup">
@@ -547,25 +551,25 @@
             <tr role="row">
               <th role="rowheader" scope="row">Alex mainly pays</th>
               <td role="cell" data-label="Child deduction and family rate">Alex</td>
-              <td role="cell" data-label="Alex deducts">19’600</td>
+              <td role="cell" data-label="Alex deducts">20’700</td>
               <td role="cell" data-label="Sam deducts">0</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Each pays exactly half</th>
               <td role="cell" data-label="Child deduction and family rate">Sam</td>
               <td role="cell" data-label="Alex deducts">6’000</td>
-              <td role="cell" data-label="Sam deducts">13’600</td>
+              <td role="cell" data-label="Sam deducts">14’700</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Sam mainly pays</th>
               <td role="cell" data-label="Child deduction and family rate">Sam</td>
               <td role="cell" data-label="Alex deducts">0</td>
-              <td role="cell" data-label="Sam deducts">19’600</td>
+              <td role="cell" data-label="Sam deducts">20’700</td>
             </tr>
           </tbody>
         </table>
         <p>How you share costs can therefore change each person's tax. With <a href="#method-1">method 1</a>, each pays half, so Sam gets the relief. If you change method, check who mainly pays for the child and estimate both incomes after tax again.</p>
-        <p class="small">Same couple and childcare costs as in the Geneva example, with one child not yet in compulsory school. The amounts are deductions for the 2026 cantonal and municipal tax, not tax saved: CHF&nbsp;7’600 for the child and CHF&nbsp;12’000 for childcare. Childcare is split in half if both pay equally. Otherwise it goes with the child deduction, unless you prove a different split. "Mainly" has no exact threshold: according to the cantonal court, it does not simply mean more than half. If you are close to half, ask the tax office. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>, <a href="#s22">S22</a>, <a href="#s23">S23</a>, <a href="#s24">S24</a>.</p>
+        <p class="small">Same couple and childcare costs as in the <a href="#example-geneva">Geneva example</a>, with one child not yet in compulsory school. The amounts are deductions for the 2026 cantonal and municipal tax, not tax saved: CHF&nbsp;7’600 for the child, CHF&nbsp;1’100 for the child's insurance and CHF&nbsp;12’000 for childcare. The insurance deduction always goes with the child deduction. Childcare is split in half if both pay equally. Otherwise it also goes with the child deduction, unless you prove a different split. "Mainly" has no exact threshold: according to the cantonal court, it does not simply mean more than half. If you are close to half, ask the tax office. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>, <a href="#s22">S22</a>, <a href="#s23">S23</a>, <a href="#s24">S24</a>.</p>
       </details>
       <details class="fold">
         <summary><h3>What marriage changes</h3></summary>
@@ -588,16 +592,22 @@
               <td role="cell" data-label="Source"><a href="#s7">S7</a></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Separation, occupational pension</th>
-              <td role="cell" data-label="Married" data-status="married">In principle, each receives half of what the other built up during the marriage</td>
+              <th role="rowheader" scope="row">Divorce or separation, occupational pension</th>
+              <td role="cell" data-label="Married" data-status="married">In a divorce, each in principle receives half of what the other built up during the marriage</td>
               <td role="cell" data-label="Cohabiting" data-status="cohabiting">No split of pension assets</td>
               <td role="cell" data-label="Source"><a href="#s8">S8</a>, <a href="#s9">S9</a></td>
             </tr>
             <tr role="row">
-              <th role="rowheader" scope="row">Separation, AHV/AVS</th>
-              <td role="cell" data-label="Married" data-status="married">Income earned during the marriage is split equally</td>
+              <th role="rowheader" scope="row">Divorce or separation, AHV/AVS</th>
+              <td role="cell" data-label="Married" data-status="married">In a divorce, income earned during the marriage is split equally</td>
               <td role="cell" data-label="Cohabiting" data-status="cohabiting">No income splitting</td>
               <td role="cell" data-label="Source"><a href="#s8">S8</a></td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">No paid work, AHV/AVS</th>
+              <td role="cell" data-label="Married" data-status="married">No contributions due if the spouse works and pays at least twice the minimum</td>
+              <td role="cell" data-label="Cohabiting" data-status="cohabiting">Own contributions due, even without income; a missing year lowers the pension</td>
+              <td role="cell" data-label="Source"><a href="#s12">S12</a>, <a href="#s25">S25</a></td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Child maintenance</th>
@@ -612,9 +622,15 @@
               <td role="cell" data-label="Source"><a href="#s11">S11</a></td>
             </tr>
             <tr role="row">
+              <th role="rowheader" scope="row">Death, occupational pension</th>
+              <td role="cell" data-label="Married" data-status="married">Survivor's pension under conditions</td>
+              <td role="cell" data-label="Cohabiting" data-status="cohabiting">Only if the pension fund's rules provide for it; some funds require a written declaration made during the insured person's lifetime</td>
+              <td role="cell" data-label="Source"><a href="#s10">S10</a>, <a href="#s14">S14</a></td>
+            </tr>
+            <tr role="row">
               <th role="rowheader" scope="row">Inheritance</th>
               <td role="cell" data-label="Married" data-status="married">Legal heir</td>
-              <td role="cell" data-label="Cohabiting" data-status="cohabiting">Not a legal heir</td>
+              <td role="cell" data-label="Cohabiting" data-status="cohabiting">Not a legal heir; inheritance tax applies in most cantons</td>
               <td role="cell" data-label="Source"><a href="#s9">S9</a></td>
             </tr>
           </tbody>
@@ -662,7 +678,7 @@
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row">Carlson et al., 2020</th>
-              <td role="cell" data-label="Finding">Women who did most housework were less satisfied. Perceived fairness helped explain that gap.</td>
+              <td role="cell" data-label="Finding">Women who did most housework were less satisfied. How well their partner communicated helped explain that gap.</td>
               <td role="cell" data-label="Limits">487 US couples, 2006 data, one point in time.</td>
               <td role="cell" data-label="Source"><a href="#s4">S4</a></td>
             </tr>
@@ -726,7 +742,7 @@
           <li id="s13"><span class="source-id">S13</span> <a href="https://faq.bsv.admin.ch/fr/prevoyance-professionnelle/que-se-passe-t-il-si-je-travaille-temps-partiel" rel="noopener noreferrer">Federal Social Insurance Office, part-time work and occupational pension (2026 amounts)</a></li>
           <li id="s14"><span class="source-id">S14</span> <a href="https://www.ch.ch/fr/retraite/prevoyance-vieillesse/prevoyance-professionnelle-2e-pilier/" rel="noopener noreferrer">ch.ch, the second pillar</a></li>
           <li id="s15"><span class="source-id">S15</span> <a href="https://www.getax.ch/support/guide/declaration2025/Chargesdefamille.html" rel="noopener noreferrer">Canton of Geneva, 2025 tax guide, family dependants (in French)</a></li>
-          <li id="s16"><span class="source-id">S16</span> <a href="https://www.getax.ch/support/guide/declaration2025/Impotsurlerevenubaremesetcalculs.html" rel="noopener noreferrer">Canton of Geneva, 2025 tax guide, income tax rates (in French)</a></li>
+          <li id="s16"><span class="source-id">S16</span> <a href="https://www.estv2.admin.ch/stp/kb/ge-fr.pdf" rel="noopener noreferrer">Federal Tax Administration, Geneva tax rules and 2026 amounts (in French)</a></li>
           <li id="s17"><span class="source-id">S17</span> <a href="https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf" rel="noopener noreferrer">Federal Tax Administration, 2026 federal rates and deductions (in German)</a></li>
           <li id="s18"><span class="source-id">S18</span> <a href="https://www.estv.admin.ch/en/tax-calculator-calculate-taxes" rel="noopener noreferrer">Federal Tax Administration, tax calculator</a></li>
           <li id="s19"><span class="source-id">S19</span> <a href="https://www.estv.admin.ch/dam/de/sd-web/4wCmxZ0qNcsD/Erlaeuterungen-Steuerberechnungen_de-fr-it-en.pdf" rel="noopener noreferrer">Federal Tax Administration, how the calculator works (in German, French, Italian and English)</a></li>
@@ -735,6 +751,8 @@
           <li id="s22"><span class="source-id">S22</span> <a href="https://www.sg.ch/content/dam/sgch/steuern-finanzen/steuern/steuerbuch/art-29-52-stg/045_14.pdf" rel="noopener noreferrer">Canton of St. Gallen, tax manual 45 no. 14, childcare costs (2021, in German)</a></li>
           <li id="s23"><span class="source-id">S23</span> <a href="https://www.estv2.admin.ch/stp/kb/sg-de.pdf" rel="noopener noreferrer">Federal Tax Administration, St. Gallen tax rules and 2026 amounts (in German)</a></li>
           <li id="s24"><span class="source-id">S24</span> <a href="https://entscheidsuche.ch/docs/SG_Gerichte/SG_VG_001_B-2022-200--B-2022-2_2023-02-03.pdf" rel="noopener noreferrer">Administrative Court of St. Gallen (2023), ruling B 2022/200 (in German)</a></li>
+          <li id="s25"><span class="source-id">S25</span> <a href="https://www.ahv-iv.ch/p/2.03.f" rel="noopener noreferrer">AHV/AVS information centre (2026), contributions of people without paid work (in French)</a></li>
+          <li id="s26"><span class="source-id">S26</span> <a href="https://www.bsv.admin.ch/dam/de/sd-web/GZplHByBJoFc/Internet_Masszahlenarticles_25_26_d.pdf" rel="noopener noreferrer">Federal Social Insurance Office, occupational pension and pillar 3a amounts for 2026 and 2027 (in German)</a></li>
         </ul>
       </details>
     </section>
