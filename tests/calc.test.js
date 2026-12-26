@@ -79,11 +79,12 @@ test('affordability distinguishes excessive costs from excessive pension savings
   assert.equal(affordability(simulate(tight)), 'pension');
 });
 
-test('no method is suggested when costs exceed income', () => {
+test('no method is suggested when costs or pension savings exceed income', () => {
   assert.equal(suggest(CASES['T7 costs exceed income'][0]), 'deficit');
   const atLimit = (household) => suggest({ ...CASES['T7 costs exceed income'][0], household, children: 0 });
-  assert.equal(atLimit(6000), 'home');
-  assert.equal(atLimit(6000.01), 'deficit');
+  // B's pension savings are 300, so the money runs out above 5700.
+  assert.equal(atLimit(5700), 'home');
+  assert.equal(atLimit(5700.01), 'deficit');
 });
 
 test('suggestion applies the first matching rule', () => {

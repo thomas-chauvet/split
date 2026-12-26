@@ -38,9 +38,11 @@ export function affordability(result) {
   return a + b > result.balance ? 'pension' : 'ok';
 }
 
-/** Rule behind the suggested method: the first match wins. No method is suggested for dividing a deficit. */
-export function suggest({ a, b, household, children = 0, perChild = 0 }) {
-  if (household + children * perChild > a.income + b.income) return 'deficit';
+/** Rule behind the suggested method: the first match wins. No method is suggested for dividing a deficit.
+ * Needs at least one income. */
+export function suggest(input) {
+  if (affordability(simulate(input)) !== 'ok') return 'deficit';
+  const { a, b } = input;
   const worksForHome = (p) => p.workRate < 100 && p.homeShare > 0;
   if (worksForHome(a) || worksForHome(b)) return 'home';
   const [low, high] = [a.income, b.income].sort((x, y) => x - y);
