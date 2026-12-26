@@ -80,7 +80,7 @@
       <div id="simulator-app" hidden>
         <form id="inputs" autocomplete="off" novalidate>
           <h3>Your figures</h3>
-          <p><strong>Fictional example. Replace it with your own figures.</strong> All amounts are in CHF per month.</p>
+          <p><strong>Fictional example. Replace it with your own figures.</strong> All amounts are in CHF per month, without centimes.</p>
 
           <fieldset>
             <legend>Your household</legend>
@@ -107,7 +107,7 @@
               <label id="household-label" for="household">Shared costs, excluding children</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="household" name="household" value="5000" aria-describedby="household-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="household" name="household" value="5000" aria-describedby="household-error" autocomplete="off">
               </div>
               <p class="error" id="household-error" hidden></p>
             </div>
@@ -115,7 +115,7 @@
               <label id="perChild-label" for="perChild">Costs per child, including childcare</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="perChild" name="perChild" value="2000" aria-describedby="perChild-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="perChild" name="perChild" value="2000" aria-describedby="perChild-error" autocomplete="off">
               </div>
               <p class="error" id="perChild-error" hidden></p>
             </div>
@@ -133,7 +133,7 @@
               <label id="a-income-label" for="a-income"><span data-name="a">A</span>: income after tax</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="a-income" name="a.income" value="7000" aria-describedby="a-income-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="a-income" name="a.income" value="7000" aria-describedby="a-income-error" autocomplete="off">
               </div>
               <p class="error" id="a-income-error" hidden></p>
               <details>
@@ -156,7 +156,7 @@
               <label id="a-fullTimeIncome-label" for="a-fullTimeIncome"><span data-name="a">A</span>: estimated full-time income after tax</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="a-fullTimeIncome" name="a.fullTimeIncome" value="7000" aria-describedby="a-fullTimeIncome-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="a-fullTimeIncome" name="a.fullTimeIncome" value="7000" aria-describedby="a-fullTimeIncome-error" autocomplete="off">
               </div>
               <p class="error" id="a-fullTimeIncome-error" hidden></p>
               <button type="button" class="secondary" data-recalculate="a" hidden>Recalculate estimate</button>
@@ -182,7 +182,7 @@
               <label id="a-pensionGap-label" for="a-pensionGap"><span data-name="a">A</span>: monthly pension gap from part-time work</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="a-pensionGap" name="a.pensionGap" value="0" aria-describedby="a-pensionGap-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="a-pensionGap" name="a.pensionGap" value="0" aria-describedby="a-pensionGap-error" autocomplete="off">
               </div>
               <p class="error" id="a-pensionGap-error" hidden></p>
               <details>
@@ -210,7 +210,7 @@
               <label id="b-income-label" for="b-income"><span data-name="b">B</span>: income after tax</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="b-income" name="b.income" value="3600" aria-describedby="b-income-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="b-income" name="b.income" value="3600" aria-describedby="b-income-error" autocomplete="off">
               </div>
               <p class="error" id="b-income-error" hidden></p>
               <details>
@@ -233,7 +233,7 @@
               <label id="b-fullTimeIncome-label" for="b-fullTimeIncome"><span data-name="b">B</span>: estimated full-time income after tax</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="b-fullTimeIncome" name="b.fullTimeIncome" value="6000" aria-describedby="b-fullTimeIncome-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="b-fullTimeIncome" name="b.fullTimeIncome" value="6000" aria-describedby="b-fullTimeIncome-error" autocomplete="off">
               </div>
               <p class="error" id="b-fullTimeIncome-error" hidden></p>
               <button type="button" class="secondary" data-recalculate="b" hidden>Recalculate estimate</button>
@@ -259,7 +259,7 @@
               <label id="b-pensionGap-label" for="b-pensionGap"><span data-name="b">B</span>: monthly pension gap from part-time work</label>
               <div class="control money">
                 <span class="unit" aria-hidden="true">CHF</span>
-                <input type="text" inputmode="decimal" id="b-pensionGap" name="b.pensionGap" value="400" aria-describedby="b-pensionGap-error" autocomplete="off">
+                <input type="text" inputmode="numeric" id="b-pensionGap" name="b.pensionGap" value="400" aria-describedby="b-pensionGap-error" autocomplete="off">
               </div>
               <p class="error" id="b-pensionGap-error" hidden></p>
               <details>

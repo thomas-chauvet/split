@@ -57,6 +57,13 @@ test('every simulator field exists in the form', () => {
   for (const key of Object.keys(FIELDS)) assert.ok(names.has(key), key);
 });
 
+test('amount and rate fields ask for a keyboard without decimals', () => {
+  for (const html of Object.values(pages)) {
+    assert.doesNotMatch(html, /inputmode="decimal"/);
+    assert.equal(all(html, /(inputmode="numeric")/g).length, 12);
+  }
+});
+
 for (const [lang, html] of Object.entries(pages)) {
   test(`${lang}: language, policy and links`, () => {
     assert.match(html, new RegExp(`<html lang="${lang}">`));

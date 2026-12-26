@@ -62,19 +62,21 @@ The site is served at `split.chaurel.ch`. The old `github.io` address redirects 
 
 Choices made where the brief left room:
 
-- **Share links must be complete.** A link with a missing or unreadable value is rejected as a whole, so shared figures never mix with example figures. Out-of-range values are clamped, and rates snap to the nearest 5 %.
+- **Share links must be complete.** A link with a missing or unreadable value is rejected as a whole, so shared figures never mix with example figures. So is a link with a value outside the limits of the form, because the reader would otherwise see corrected figures that the sender never entered. Centimes in older links are rounded.
 - **Share links include the first names that are filled in**, unlike the brief, so that the reader sees who is who. The warning next to the button says so. Names are optional in a link, so links created without them still load. Switching language uses the same fragment, so it keeps names too.
 - **An estimate counts as edited after loading a link** when it differs from the value derived from income and working rate.
-- **The full-time estimate is limited to 100000**, the maximum of its field.
+- **The full-time estimate is limited to 40000**, the maximum of its field, and is never below the income.
+- **Limits stop typing errors and made-up figures.** Per month: 40000 for incomes, 25000 for shared costs, 6000 per child and 3000 for the pension gap. They are a judgement, not official figures, and lower than in the brief.
+- **For part-time work, full-time income cannot be lower than income.** The error shows on the full-time field.
 - **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
-- **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
+- **Amounts are whole francs.** `7000.50` is refused with a message, not rounded. `7,000` and `7.000` are rejected because they are ambiguous.
 - **The three part-time settings are hidden at a working rate of 100 %**, as in the brief, because they have no effect. Lowering the rate shows them again with their values. The print lists them as "not used".
 - **Long explanations are folded.** The instructions for the site, the methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the four results, the research caution, the limits and the privacy text always stay visible.
 - **One diagram explains all four methods**, at the top of the methods section. The methods differ only in how they split, so a diagram for each would repeat the rest and suggest that tax depends on the method. It contains no figures and is always visible. The print leaves it out, like the rest of that section.
-- **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are shown to the centime. The print includes only the calculations that are open.
+- **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are rounded to the franc for display only, and a note says that results worked out by hand can differ slightly. The print includes only the calculations that are open.
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
-- **A share link cannot be created while a field is invalid**, because it would not match what is on screen.
+- **A share link cannot be created while a field is invalid**, because it would not match what is on screen. The focus moves to the first field to correct.
 - **What each person pays and has left are shown as two equal figures**, each with its own label. The bar sits under the amount left, because it shows only that.
 - **All bars share one scale**, so lengths compare across methods.
 - **The status also highlights a column** in the marriage and cohabitation table.

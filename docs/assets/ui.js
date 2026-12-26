@@ -4,7 +4,8 @@
 import { METHODS, affordability, simulate } from './calc.js';
 import { explain } from './explain.js';
 import {
-  DEFAULTS, FIELDS, cleanName, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
+  DEFAULTS, FIELDS, cleanName, decodeShare, encodeShare, estimateFullTime, estimateIsEdited,
+  isFullTimeTooLow, parseField, toSimulation,
 } from './state.js';
 import { translate } from './strings.js';
 
@@ -35,14 +36,6 @@ const whole = (value) => Math.round(value) || 0;
 function formatNumber(value) {
   const rounded = whole(value);
   return (rounded < 0 ? '−' : '') + integer.format(Math.abs(rounded));
-}
-const cents = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-/** To the centime, so that a reader can check a calculation by hand. */
-function formatExact(value) {
-  const rounded = Math.round(value * 100) / 100 || 0;
-  const format = Number.isInteger(rounded) ? integer : cents;
-  return (rounded < 0 ? '−' : '') + format.format(Math.abs(rounded));
 }
 const formatMoney = (value) => `CHF\u00a0${formatNumber(value)}`;
 
@@ -82,7 +75,9 @@ function isVisible(key) {
   return key !== 'perChild' || values.children > 0;
 }
 
-const hasErrors = () => Object.keys(errors).some(isVisible);
+/** Keys of the visible fields to correct, in the order of the form. */
+const visibleErrors = () => Object.keys(FIELDS).filter((key) => errors[key] && isVisible(key));
+const hasErrors = () => visibleErrors().length > 0;
 
 function writeField(key, value) {
   const control = form.elements[key];
@@ -114,10 +109,20 @@ function syncEstimate(partner) {
   }
 }
 
+/** Compares full-time income with income, once every figure involved is valid by itself. */
+function checkFullTime(partner) {
+  const key = `${partner}.fullTimeIncome`;
+  if (errors[key] && errors[key] !== 'belowIncome') return;
+  const comparable = !errors[`${partner}.income`] && !errors[`${partner}.workRate`];
+  if (comparable && isFullTimeTooLow(values, partner)) errors[key] = 'belowIncome';
+  else delete errors[key];
+}
+
 function readField(key, text) {
   const { value, error } = parseField(key, text);
   if (error) {
     errors[key] = error;
+    if (/\.(income|workRate)$/.test(key)) checkFullTime(partnerOf(key));
     return;
   }
   delete errors[key];
@@ -125,6 +130,7 @@ function readField(key, text) {
   const slider = form.querySelector(`[data-slider="${key}"]`);
   if (slider) slider.value = String(value);
   if (/\.(income|workRate)$/.test(key)) syncEstimate(partnerOf(key));
+  if (/\.(income|workRate|fullTimeIncome)$/.test(key)) checkFullTime(partnerOf(key));
 }
 
 function loadValues(next) {
@@ -144,6 +150,7 @@ function errorText(key) {
     return t('error.estimate');
   }
   if (code === 'range') return t('error.range', { min: formatNumber(field.min), max: formatNumber(field.max) });
+  if (code === 'belowIncome') return t('error.belowIncome', { income: formatMoney(values[`${partnerOf(key)}.income`]) });
   return t(`error.${code}`, { step: field.step });
 }
 
@@ -213,13 +220,13 @@ function renderPerson(partner, method, scale, gap) {
 
 const methodTitle = (key) => `${METHODS.indexOf(key) + 1}. ${t(`method.${key}`)}`;
 
-const EXACT = { number: formatExact, percent: (value) => `${value}\u00a0%` };
+const CALCULATION_FORMAT = { number: formatNumber, percent: (value) => `${value}\u00a0%` };
 
 /** The calculation of one method with the figures in use. */
 function renderCalculation(key, result, open) {
   const { savings } = result[key];
-  const lines = explain(key, shown, result, EXACT).map(({ label, partner, expression, value, note }) => {
-    const amount = element('strong', '', `CHF\u00a0${formatExact(value)}`);
+  const lines = explain(key, shown, result, CALCULATION_FORMAT).map(({ label, partner, expression, value, note }) => {
+    const amount = element('strong', '', formatMoney(value));
     const sum = element('p', 'calc-sum', expression ? [`${expression} = `, amount] : [amount]);
     if (note) sum.append(' ', element('span', 'small', `(${t(`calc.note.${note}`)})`));
     return element('li', '', [
@@ -231,6 +238,7 @@ function renderCalculation(key, result, open) {
     element('p', '', t(`calc.formula.${key}`)),
     ...(savings.a + savings.b > 0 ? [element('p', '', t('calc.formula.pension'))] : []),
     element('ol', '', lines),
+    element('p', 'small', t('calc.rounding')),
   ]);
   panel.dataset.method = key;
   panel.open = open;
@@ -398,6 +406,7 @@ async function createShareLink() {
   if (!ready) {
     showErrors();
     showShareStatus(t('share.blocked'));
+    form.elements[visibleErrors()[0]].focus();
     return;
   }
   byId('share-link').value = `${location.origin}${location.pathname}${shareFragment()}`;
