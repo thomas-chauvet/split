@@ -87,8 +87,8 @@ input[type="range"] { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-
 .partner-b input[type="range"] { accent-color: var(--b); }
 input[aria-invalid="true"] { border: 2px solid var(--warn); }
 .error { margin-top: 0.3rem; color: var(--warn); font-size: 0.9375rem; font-weight: 500; }
-summary { min-height: 2.75rem; padding: 0.65rem 0; color: var(--muted); font-size: 0.875rem; cursor: pointer; }
-details p { font-size: 0.9375rem; padding-bottom: 0.5rem; }
+.field summary { min-height: 2.75rem; padding: 0.65rem 0; color: var(--muted); font-size: 0.875rem; cursor: pointer; }
+.field details p { font-size: 0.9375rem; padding-bottom: 0.5rem; }
 #inputs > .small { margin-top: 1rem; }
 
 button {
@@ -142,9 +142,13 @@ main #comparison { padding: 0; margin-top: 0.75rem; list-style: none; border-top
 #share-panel > * + * { margin-top: 0.4rem; }
 
 /* Content */
-.method-list { display: grid; gap: 1rem; }
-.method { padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.method h3 { margin: 0 0 0.35rem; font-size: 1.125rem; }
+/* Long explanations are folded, with the heading as the button. */
+.fold { border-top: 1px solid var(--line); }
+p + .fold, .fold + p { margin-top: 0.75rem; }
+.fold[open] { padding-bottom: 1.25rem; }
+.fold > summary { min-height: 3rem; padding: 0.7rem 0; cursor: pointer; }
+.fold > summary:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; }
+.fold h3 { display: inline; margin: 0 0 0 0.25rem; font-size: 1.125rem; }
 dt { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }
 
 /* Worked examples. Dashed outlines mean money that is missing or given up. */
@@ -164,26 +168,25 @@ main > section ol.steps { max-width: 44rem; padding: 0; list-style: none; }
 .swatch.gap { border: 2px dashed var(--b); }
 .steps .keys { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.25rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .sum { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-#methods > div > :is(p, ul) { max-width: 44rem; }
-details ol { margin: 0; padding-left: 1.4rem; font-size: 0.9375rem; }
+.fold > :is(p, ul) { max-width: 44rem; }
+.field details ol { margin: 0; padding-left: 1.4rem; font-size: 0.9375rem; }
 
 /* Tables: one block per row on phones, regular table on wider screens. */
 table { width: 100%; border-collapse: collapse; }
 caption { padding: 0.5rem 0; color: var(--muted); font-size: 0.875rem; text-align: left; }
 th, td { text-align: left; vertical-align: top; }
 @media screen and (max-width: 47.99rem) {
-  main > section > table, main > section > table :is(caption, tbody, tr, th, td) { display: block; }
-  main > section > table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  main > section > table tr { padding: 0.9rem 0; border-top: 1px solid var(--line); }
-  main > section > table td { margin-top: 0.4rem; }
-  main > section > table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.875rem; }
+  .fold > table, .fold > table :is(caption, tbody, tr, th, td) { display: block; }
+  .fold > table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fold > table tr { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .fold > table td { margin-top: 0.4rem; }
+  .fold > table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.875rem; }
   td.is-selected { padding-left: 0.75rem; border-left: 4px solid var(--ink); }
   th.is-selected { border: 0; }
 }
 @media (min-width: 48rem) {
-  main > section > table :is(th, td) { padding: 0.75rem 1rem 0.75rem 0.75rem; border-top: 1px solid var(--line); }
+  .fold > table :is(th, td) { padding: 0.75rem 1rem 0.75rem 0.75rem; border-top: 1px solid var(--line); }
   .is-selected { background: #e6eaee; }
-  .method-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #comparison .row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; }
   #comparison .people { margin-top: 0; }
 }

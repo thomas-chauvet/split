@@ -411,10 +411,21 @@ const passFigures = () => {
 languageSwitch.addEventListener('click', passFigures);
 languageSwitch.addEventListener('auxclick', passFigures); // middle click
 
+/** Opens the folded part that a link points to, or that contains its target. */
+function openFold(hash) {
+  const fold = document.getElementById(hash.slice(1))?.closest('.fold');
+  if (fold) fold.open = true;
+}
+document.addEventListener('click', ({ target }) => {
+  const link = target.closest('a[href^="#"]');
+  if (link) openFold(link.hash);
+});
+
 window.addEventListener('hashchange', readAddress);
 
 byId('script-note').hidden = true;
 byId('simulator-app').hidden = false;
+openFold(location.hash);
 renderPrintDate();
 renderNames();
 if (!readAddress()) loadValues(DEFAULTS);
