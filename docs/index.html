@@ -494,7 +494,7 @@
           <li>Enter your municipality, your marital status, your age and your yearly income.</li>
           <li><strong>If you are married,</strong> enter both incomes. You get one joint tax amount. Divide it between you, for example in proportion to your incomes.</li>
           <li><strong>If you live together unmarried,</strong> do one calculation per person, because the calculator covers only one person at a time.</li>
-          <li><strong>If you are unmarried with a child,</strong> enter the child only for the parent who gets the family rate. In Geneva, this is generally the one with the higher net income. The result is approximate, because the other parent may also have deductions for the child.</li>
+          <li><strong>If you are unmarried with a child,</strong> enter the child only for the parent who gets the family rate. In Geneva, this is generally the one with the higher net income. For St. Gallen, see the example below. The result is approximate, because the other parent may also have deductions for the child.</li>
           <li>Take your yearly salary after social contributions, including any 13th salary. Subtract your yearly tax and divide by 12. Enter the result in the simulator.</li>
         </ol>
         <p>If you already have a recent tax bill and your situation has not changed, use that instead. It is more accurate.</p>
@@ -532,6 +532,40 @@
         </table>
         <p>Alex receives CHF&nbsp;790 of the CHF&nbsp;985 saved. Income after tax already includes this saving, so the household total is right. If one income looks higher partly for this reason, you can take it into account when you choose a method.</p>
         <p class="small">Fictional couple in the City of Geneva. Net incomes: CHF&nbsp;90’000 a year for Alex and CHF&nbsp;43’200 for Sam. Childcare: CHF&nbsp;1’000 a month. Our own estimate, with 2025 cantonal rates and 2026 federal rates. It assumes health insurance premiums of CHF&nbsp;6’000 a year per adult and CHF&nbsp;1’800 for the child, and that the parents share the child's deductions equally. Sources: <a href="#s16">S16</a>, <a href="#s17">S17</a>.</p>
+        <p><strong>Example, St. Gallen:</strong> the child deduction is never shared. For unmarried parents who live together with shared parental authority and no maintenance, it goes to the parent who mainly pays for the child, and so does the family rate. If both pay exactly half, the parent with the lower net income gets them. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>.</p>
+        <table id="tax-table-sg" role="table">
+          <caption>Who gets the tax relief in St. Gallen, and what each deducts from taxable income, in CHF per year</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Who pays the child's costs</th>
+              <th role="columnheader" scope="col">Child deduction and family rate</th>
+              <th role="columnheader" scope="col">Alex deducts</th>
+              <th role="columnheader" scope="col">Sam deducts</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">Alex mainly pays</th>
+              <td role="cell" data-label="Child deduction and family rate">Alex</td>
+              <td role="cell" data-label="Alex deducts">19’600</td>
+              <td role="cell" data-label="Sam deducts">0</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Each pays exactly half</th>
+              <td role="cell" data-label="Child deduction and family rate">Sam</td>
+              <td role="cell" data-label="Alex deducts">6’000</td>
+              <td role="cell" data-label="Sam deducts">13’600</td>
+            </tr>
+            <tr role="row">
+              <th role="rowheader" scope="row">Sam mainly pays</th>
+              <td role="cell" data-label="Child deduction and family rate">Sam</td>
+              <td role="cell" data-label="Alex deducts">0</td>
+              <td role="cell" data-label="Sam deducts">19’600</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>How you share costs can therefore change each person's tax. With <a href="#method-1">method 1</a>, each pays half, so Sam gets the relief. If you change method, check who mainly pays for the child and estimate both incomes after tax again.</p>
+        <p class="small">Same couple and childcare costs as in the Geneva example, with one child not yet in compulsory school. The amounts are deductions for the 2026 cantonal and municipal tax, not tax saved: CHF&nbsp;7’600 for the child and CHF&nbsp;12’000 for childcare. Childcare is split in half if both pay equally. Otherwise it goes with the child deduction, unless you prove a different split. "Mainly" has no exact threshold: according to the cantonal court, it does not simply mean more than half. If you are close to half, ask the tax office. Sources: <a href="#s20">S20</a>, <a href="#s21">S21</a>, <a href="#s22">S22</a>, <a href="#s23">S23</a>, <a href="#s24">S24</a>.</p>
       </details>
       <details class="fold">
         <summary><h3>What marriage changes</h3></summary>
@@ -696,6 +730,11 @@
           <li id="s17"><span class="source-id">S17</span> <a href="https://www.estv.admin.ch/dam/de/sd-web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf" rel="noopener noreferrer">Federal Tax Administration, 2026 federal rates and deductions (in German)</a></li>
           <li id="s18"><span class="source-id">S18</span> <a href="https://www.estv.admin.ch/en/tax-calculator-calculate-taxes" rel="noopener noreferrer">Federal Tax Administration, tax calculator</a></li>
           <li id="s19"><span class="source-id">S19</span> <a href="https://www.estv.admin.ch/dam/de/sd-web/4wCmxZ0qNcsD/Erlaeuterungen-Steuerberechnungen_de-fr-it-en.pdf" rel="noopener noreferrer">Federal Tax Administration, how the calculator works (in German, French, Italian and English)</a></li>
+          <li id="s20"><span class="source-id">S20</span> <a href="https://www.ratsinfo.sg.ch/media/documents/published/058860f0-aee7-4f17-8cd2-1d4ad9eb8a15.pdf" rel="noopener noreferrer">Government of St. Gallen (2025), reply 51.25.23 on child deductions (in German)</a></li>
+          <li id="s21"><span class="source-id">S21</span> <a href="https://www.sg.ch/content/dam/sgch/steuern-finanzen/steuern/steuerbuch/art-29-52-stg/048_2.pdf" rel="noopener noreferrer">Canton of St. Gallen, tax manual 48 no. 2, family situations (2021, in German)</a></li>
+          <li id="s22"><span class="source-id">S22</span> <a href="https://www.sg.ch/content/dam/sgch/steuern-finanzen/steuern/steuerbuch/art-29-52-stg/045_14.pdf" rel="noopener noreferrer">Canton of St. Gallen, tax manual 45 no. 14, childcare costs (2021, in German)</a></li>
+          <li id="s23"><span class="source-id">S23</span> <a href="https://www.estv2.admin.ch/stp/kb/sg-de.pdf" rel="noopener noreferrer">Federal Tax Administration, St. Gallen tax rules and 2026 amounts (in German)</a></li>
+          <li id="s24"><span class="source-id">S24</span> <a href="https://entscheidsuche.ch/docs/SG_Gerichte/SG_VG_001_B-2022-200--B-2022-2_2023-02-03.pdf" rel="noopener noreferrer">Administrative Court of St. Gallen (2023), ruling B 2022/200 (in German)</a></li>
         </ul>
       </details>
     </section>
