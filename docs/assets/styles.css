@@ -27,12 +27,12 @@ body {
 
 .site-header, main { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
 
-h1, h2, h3, h4, h5, p, ul, ol, dl, dd { margin: 0; }
-h1, h2, h3, h4, h5 { line-height: 1.25; text-wrap: balance; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
 h1 { font-size: 2.5rem; letter-spacing: -0.03em; }
 h2 { font-size: 1.75rem; letter-spacing: -0.015em; margin-bottom: 1rem; }
 h3 { font-size: 1.25rem; margin: 1.75rem 0 0.75rem; }
-h4, h5 { font-size: 1.0625rem; }
+h4 { font-size: 1.0625rem; }
 p + p, p + ul, ul + p, ol + p, table + ul, table + p { margin-top: 0.75rem; }
 .small { font-size: 0.875rem; color: var(--muted); }
 
@@ -99,7 +99,7 @@ button.secondary { background: var(--surface); color: var(--ink); }
 button:hover { text-decoration: underline; }
 .field button { margin-top: 0.5rem; }
 
-/* Phones: the form is longer than the screen, so the main result follows it. */
+/* Phones: the form is longer than the screen, so a result summary follows it. */
 #live-result {
   position: sticky; bottom: 0; display: flex; align-items: center; min-height: 2.75rem; margin: 1rem -1rem 0;
   padding: 0.6rem 1rem; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
@@ -117,28 +117,20 @@ p.full-rate-note { margin-top: 0.75rem; }
 #outdated, #notice { margin-bottom: 0.75rem; }
 #outdated { border-color: var(--warn); }
 .is-outdated #results-body { opacity: 0.85; }
-#featured { display: grid; gap: 1rem; margin: 1rem 0; }
-.card, #suggestion-box { padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-#suggestion-box { border-color: var(--ink); margin-bottom: 2rem; }
-.suggestion-main { font-weight: 600; }
-#suggestion { margin-top: 0.5rem; }
 
 .swatch { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.45em; border-radius: 2px; }
 .partner-a .swatch, .person-a .swatch, .person-a .bar-fill { background: var(--a); }
 .partner-b .swatch, .person-b .swatch, .person-b .bar-fill { background: var(--b); }
 
 .people { display: grid; gap: 1rem; margin-top: 0.9rem; }
+/* The fixed value column keeps every bar on the same scale. */
 .person { display: grid; grid-template-columns: minmax(0, 1fr) var(--value-width, 10.75rem); gap: 0.1rem 0.75rem; align-items: center; }
 .person p { margin: 0; }
 .person-name { grid-column: 1 / -1; font-weight: 600; }
 .person-left { font-size: 1.125rem; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* A fixed value column keeps every bar on the same scale. */
-.card { --value-width: 12rem; }
-.card .person-left { font-size: 1.25rem; }
 .person-detail { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .person-warning { grid-column: 1 / -1; color: var(--warn); font-size: 0.9375rem; font-weight: 550; }
 .bar { position: relative; height: 0.9rem; }
-.card .bar { height: 1.25rem; }
 .bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 0 3px 3px 0; transition: width 150ms, left 150ms; }
 .is-negative .bar-fill { border-radius: 3px 0 0 3px; }
 .bar-zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink); }
@@ -192,7 +184,6 @@ th, td { text-align: left; vertical-align: top; }
   main > section > table :is(th, td) { padding: 0.75rem 1rem 0.75rem 0.75rem; border-top: 1px solid var(--line); }
   .is-selected { background: #e6eaee; }
   .method-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #comparison .row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; }
   #comparison .people { margin-top: 0; }
 }
@@ -214,12 +205,12 @@ main > section ul.sources { padding: 0; }
   .bar-fill, .swatch { forced-color-adjust: none; }
 }
 
-/* Print: figures, comparison, suggestion and limits on A4. */
+/* Print: figures, comparison and limits on A4. */
 @page { size: A4; margin: 13mm; }
 @media print {
   body { background: #fff; color: #000; font-size: 9pt; line-height: 1.3; }
   .print-only { display: block; }
-  .skip-link, nav, #language-switch, #simulator-title, #script-note, #link-message, #inputs, #featured, #actions, #live,
+  .skip-link, nav, #language-switch, #simulator-title, #script-note, #link-message, #inputs, #actions, #live,
   #methods, #switzerland, #research, #guide, #limits-title, #privacy, #sources { display: none !important; }
   .site-header, main { max-width: none; padding: 0; }
   main > section, main > section + section { padding: 0; border: 0; }
@@ -232,7 +223,7 @@ main > section ul.sources { padding: 0; }
   .site-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5mm; }
   .site-header p { margin: 0; }
   h3, #results > h3 { font-size: 12pt; margin: 8pt 0 4pt; }
-  h4, h5 { font-size: 9.5pt; }
+  h4 { font-size: 9.5pt; }
   .small, .promise, .person-detail { color: #000; font-size: 8pt; }
   #simulator-app { display: block; }
   #results { margin: 0; }
@@ -244,8 +235,6 @@ main > section ul.sources { padding: 0; }
   #print-inputs td { width: 27%; font-variant-numeric: tabular-nums; }
   #print-inputs table:not(.partners) td { width: 36%; }
   #print-inputs .partners tr:first-child td { font-weight: 700; }
-  #suggestion-box { margin: 6pt 0; padding: 6pt; border: 1pt solid #000; break-inside: avoid; }
-  #suggestion { margin-top: 2pt; }
   p + p { margin-top: 3pt; }
   main #comparison { margin-top: 4pt; }
   #comparison .row { display: grid; grid-template-columns: 44mm minmax(0, 1fr); gap: 5mm; padding: 4pt 0; break-inside: avoid; }

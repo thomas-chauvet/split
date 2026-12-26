@@ -22,7 +22,7 @@ With Node.js 22 or later:
 npm test
 ```
 
-- `tests/calc.test.js`: the reference cases T1 to T7, the invariants and the suggestion rules
+- `tests/calc.test.js`: the reference cases T1 to T7, the invariants and the worked examples
 - `tests/state.test.js`: input validation, the full-time estimate and share links, including hostile ones
 - `tests/parity.test.js`: both pages have the same structure, fields, sources and figures, and use no storage or network API
 
@@ -65,8 +65,8 @@ Choices made where the brief left room:
 - **All bars share one scale**, so lengths compare across methods.
 - **The status also highlights a column** in the marriage and cohabitation table.
 - **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
-- **No method is suggested when shared costs, or costs plus pension savings, exceed income.** This rule comes before the three in the brief.
-- **On narrow screens, the result of method 5 stays visible at the bottom of the form** and links to the full results.
+- **The site shows all five methods equally and suggests none**, unlike the brief. They appear in order, 1 to 5, without highlighted methods.
+- **On narrow screens, the range of results across the five methods stays visible at the bottom of the form** and links to the full results.
 - **The pension gap and method 5 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
 - **The pension explanation adds two official sources**, S13 and S14.
 - **The sources were checked in December 2026, and some content now differs from the brief.** The Geneva tax example and its source were removed, because Geneva's own page appears to contradict it. Later sources moved up one number, so S7 to S13 in the brief are S6 to S12 on the site. Child maintenance, child-raising credits and the cohabitation agreement were reworded to match their sources. The Civil Code link now goes to the official publication.
@@ -75,4 +75,4 @@ Choices made where the brief left room:
 
 ### Known behaviour of the formulas
 
-When shared costs, or costs plus pension savings, exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, but the page then suggests no method.
+When shared costs, or costs plus pension savings, exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, and the page shows a warning.

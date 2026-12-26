@@ -1,7 +1,7 @@
 // DOM rendering and events. Values from the URL or the user only reach the page
 // through textContent and form values, never as HTML.
 
-import { METHODS, affordability, simulate, suggest } from './calc.js';
+import { METHODS, affordability, simulate } from './calc.js';
 import {
   DEFAULTS, FIELDS, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
 } from './state.js';
@@ -14,7 +14,6 @@ const byId = (id) => document.getElementById(id);
 
 const PARTNERS = ['a', 'b'];
 const PART_TIME_FIELDS = ['fullTimeIncome', 'homeShare', 'pensionGap'];
-const FEATURED = ['homeAdjusted', 'proRata'];
 const MESSAGE_DELAY = 500;
 
 const form = byId('inputs');
@@ -197,26 +196,29 @@ function renderPerson(partner, method, scale, gap) {
 
 const methodTitle = (key) => `${METHODS.indexOf(key) + 1}. ${t(`method.${key}`)}`;
 
-function renderMethod(tag, className, headingTag, key, result, scale) {
-  return element(tag, className, [
+function renderMethod(key, result, scale) {
+  return element('li', 'row', [
     element('div', 'method-head', [
-      element(headingTag, '', methodTitle(key)),
+      element('h4', '', methodTitle(key)),
       element('p', 'small', t(`rule.${key}`)),
     ]),
     element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.proRataPension.savings[p]))),
   ]);
 }
 
-function renderSuggestion(input) {
-  const rule = suggest(input);
-  const lines = [element('p', 'suggestion-main', t(`suggest.${rule}`))];
-  if (rule === 'home') lines.push(element('p', '', t(`suggest.home.${shown.status}`)));
-  byId('suggestion').replaceChildren(...lines);
+/** Lowest and highest amount left for each person, so that no method stands out. */
+function rangeText(result) {
+  const people = PARTNERS.map((p) => {
+    const lefts = METHODS.map((key) => result[key].left[p]);
+    return t('result.span', {
+      name: displayName(p), low: formatMoney(Math.min(...lefts)), high: formatNumber(Math.max(...lefts)),
+    });
+  });
+  return t('result.range', { people: people.join('. ') });
 }
 
 function renderResults() {
-  const input = toSimulation(shown);
-  const result = simulate(input);
+  const result = simulate(toSimulation(shown));
   byId('results-body').hidden = !result;
   if (!result) {
     setMessage('notice', t('notice.noIncome'));
@@ -228,10 +230,8 @@ function renderResults() {
   const status = affordability(result);
   const notice = status === 'ok' ? '' : t(`notice.${status}`);
   setMessage('notice', notice);
-  setMessage('live-result', notice || t('result.jump', {
-    method: t('method.homeAdjusted'),
-    people: PARTNERS.map((p) => `${displayName(p)}\u00a0${formatMoney(result.homeAdjusted.left[p])}`).join(', '),
-  }));
+  const range = rangeText(result);
+  setMessage('live-result', notice || range);
   byId('totals').textContent = t('result.totals', {
     costs: formatMoney(result.costs), balance: formatMoney(result.balance),
   });
@@ -239,21 +239,10 @@ function renderResults() {
   // One scale for every bar, so lengths compare across methods.
   const lefts = METHODS.flatMap((key) => [result[key].left.a, result[key].left.b]);
   const scale = { low: Math.min(0, ...lefts), high: Math.max(0, ...lefts) };
-  byId('featured').replaceChildren(
-    ...FEATURED.map((key) => renderMethod('section', 'card', 'h4', key, result, scale)),
-  );
   byId('comparison').replaceChildren(
-    ...METHODS.map((key) => renderMethod('li', 'row', 'h5', key, result, scale)),
+    ...METHODS.map((key) => renderMethod(key, result, scale)),
   );
-  renderSuggestion(input);
-
-  const summary = FEATURED.map((key) => {
-    const people = PARTNERS.map(
-      (p) => `${displayName(p)}, ${t('result.left', { amount: formatMoney(result[key].left[p]) })}`,
-    );
-    return `${t(`method.${key}`)}. ${people.join('. ')}.`;
-  });
-  announce([notice, ...summary].filter(Boolean).join(' '));
+  announce([notice, range].filter(Boolean).join(' '));
 }
 
 function renderStatusTable() {
