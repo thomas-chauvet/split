@@ -2,6 +2,7 @@
 // through textContent and form values, never as HTML.
 
 import { METHODS, affordability, simulate } from './calc.js';
+import { explain } from './explain.js';
 import {
   DEFAULTS, FIELDS, decodeShare, encodeShare, estimateFullTime, estimateIsEdited, parseField, toSimulation,
 } from './state.js';
@@ -33,6 +34,14 @@ const whole = (value) => Math.round(value) || 0;
 function formatNumber(value) {
   const rounded = whole(value);
   return (rounded < 0 ? '−' : '') + integer.format(Math.abs(rounded));
+}
+const cents = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** To the centime, so that a reader can check a calculation by hand. */
+function formatExact(value) {
+  const rounded = Math.round(value * 100) / 100 || 0;
+  const format = Number.isInteger(rounded) ? integer : cents;
+  return (rounded < 0 ? '−' : '') + format.format(Math.abs(rounded));
 }
 const formatMoney = (value) => `CHF\u00a0${formatNumber(value)}`;
 
@@ -196,13 +205,36 @@ function renderPerson(partner, method, scale, gap) {
 
 const methodTitle = (key) => `${METHODS.indexOf(key) + 1}. ${t(`method.${key}`)}`;
 
-function renderMethod(key, result, scale) {
+const EXACT = { number: formatExact, percent: (value) => `${value}\u00a0%` };
+
+/** The calculation of one method with the figures in use. */
+function renderCalculation(key, result, open) {
+  const lines = explain(key, shown, result, EXACT).map(({ label, partner, expression, value, note }) => {
+    const amount = element('strong', '', `CHF\u00a0${formatExact(value)}`);
+    const sum = element('p', 'calc-sum', expression ? [`${expression} = `, amount] : [amount]);
+    if (note) sum.append(' ', element('span', 'small', `(${t(`calc.note.${note}`)})`));
+    return element('li', '', [
+      element('p', 'calc-label', t(`calc.${label}`, { name: partner && displayName(partner) })), sum,
+    ]);
+  });
+  const panel = element('details', 'calc', [
+    element('summary', '', t('calc.open', { number: METHODS.indexOf(key) + 1 })),
+    element('p', '', t(`calc.formula.${key}`)),
+    element('ol', '', lines),
+  ]);
+  panel.dataset.method = key;
+  panel.open = open;
+  return panel;
+}
+
+function renderMethod(key, result, scale, open) {
   return element('li', 'row', [
     element('div', 'method-head', [
       element('h4', '', methodTitle(key)),
       element('p', 'small', t(`rule.${key}`)),
     ]),
     element('div', 'people', PARTNERS.map((p) => renderPerson(p, result[key], scale, result.proRataPension.savings[p]))),
+    renderCalculation(key, result, open),
   ]);
 }
 
@@ -239,8 +271,10 @@ function renderResults() {
   // One scale for every bar, so lengths compare across methods.
   const lefts = METHODS.flatMap((key) => [result[key].left.a, result[key].left.b]);
   const scale = { low: Math.min(0, ...lefts), high: Math.max(0, ...lefts) };
+  // Calculations stay open while the figures change.
+  const open = [...document.querySelectorAll('.calc[open]')].map((panel) => panel.dataset.method);
   byId('comparison').replaceChildren(
-    ...METHODS.map((key) => renderMethod(key, result, scale)),
+    ...METHODS.map((key) => renderMethod(key, result, scale, open.includes(key))),
   );
   announce([notice, range].filter(Boolean).join(' '));
 }

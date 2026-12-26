@@ -22,6 +22,7 @@ With Node.js 22 or later:
 npm test
 ```
 
+- `tests/explain.test.js`: every line of the calculations shown, recomputed and compared with the tool's result
 - `tests/calc.test.js`: the reference cases T1 to T7, the invariants and the worked examples
 - `tests/state.test.js`: input validation, the full-time estimate and share links, including hostile ones
 - `tests/parity.test.js`: both pages have the same structure, fields, sources and figures, and use no storage or network API
@@ -60,6 +61,7 @@ Choices made where the brief left room:
 - **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
 - **Both partners always show the same settings.** The brief hid three of them at a working rate of 100 %. A note now says that they have no effect at that rate, and the print shows them as "not used".
 - **Long explanations are folded.** The methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the five results, the research caution, the limits and the privacy text always stay visible.
+- **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are shown to the centime. The print includes only the calculations that are open.
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
 - **A share link cannot be created while a field is invalid**, because it would not match what is on screen.
