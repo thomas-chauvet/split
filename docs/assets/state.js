@@ -1,6 +1,7 @@
 // Field definitions, defaults, validation and share-link encoding. No DOM access.
 
 const LINK_VERSION = '2';
+const NAME_LENGTH = 20; // same as maxlength in the pages
 
 const money = (max, initial) => ({ type: 'money', min: 0, max, initial });
 const rate = (initial) => ({ type: 'percent', min: 0, max: 100, step: 5, initial });
@@ -79,10 +80,16 @@ export function toSimulation(values) {
   return { a: partner('a'), b: partner('b'), household, children, perChild, sharePension };
 }
 
-/** Fragment content without the leading '#'. Only known fields are written, so names never are. */
-export function encodeShare(values) {
+export const cleanName = (text) => text.trim().slice(0, NAME_LENGTH);
+
+/** Fragment content without the leading '#'. Only known fields and filled-in names are written. */
+export function encodeShare(values, names = {}) {
   const params = new URLSearchParams({ v: LINK_VERSION });
   for (const key of Object.keys(FIELDS)) params.set(key, String(values[key]));
+  for (const partner of ['a', 'b']) {
+    const name = cleanName(names[partner] ?? '');
+    if (name) params.set(`${partner}.name`, name);
+  }
   return params.toString();
 }
 
@@ -95,8 +102,8 @@ function decodeValue(field, text) {
 
 /**
  * Reads a URL fragment. A link is accepted only when it is complete: mixing shared
- * figures with example figures would mislead the reader.
- * Returns { kind: 'none' } | { kind: 'invalid' } | { kind: 'ok', values }.
+ * figures with example figures would mislead the reader. Names are optional and default to ''.
+ * Returns { kind: 'none' } | { kind: 'invalid' } | { kind: 'ok', values, names }.
  */
 export function decodeShare(fragment) {
   const text = fragment.replace(/^#/, '');
@@ -112,5 +119,11 @@ export function decodeShare(fragment) {
     if (value === null) return invalid;
     values[key] = value;
   }
-  return { kind: 'ok', values };
+  const names = {};
+  for (const partner of ['a', 'b']) {
+    const found = params.getAll(`${partner}.name`);
+    if (found.length > 1) return invalid;
+    names[partner] = cleanName(found[0] ?? '');
+  }
+  return { kind: 'ok', values, names };
 }

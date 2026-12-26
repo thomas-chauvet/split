@@ -300,10 +300,11 @@
             <h4>Garder ou partager ce résultat</h4>
             <button type="button" id="print">Imprimer ou enregistrer en PDF</button>
             <button type="button" id="share" aria-describedby="share-warning">Créer un lien de partage</button>
-            <p id="share-warning" class="small">Le lien contient vos chiffres. Toute personne qui le possède peut les lire. Il ne contient pas les prénoms.</p>
+            <p id="share-warning" class="small">Le lien contient vos chiffres et les prénoms que vous avez saisis. Toute personne qui le possède peut les lire.</p>
             <div id="share-panel" hidden>
               <label for="share-link">Lien de partage</label>
               <input type="text" id="share-link" readonly>
+              <button type="button" id="share-copy">Copier le lien</button>
               <p id="share-status"></p>
               <button type="button" id="share-native" class="secondary" hidden>Partager avec une application</button>
             </div>
