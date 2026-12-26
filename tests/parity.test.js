@@ -45,6 +45,13 @@ test('method names match between the pages and the runtime strings', () => {
   }
 });
 
+test('the overview names every method and links to it', () => {
+  for (const [lang, html] of Object.entries(pages)) {
+    const branches = [...html.matchAll(/<h4><a href="#(method-\d)">([^<]+)<\/a><\/h4>/g)].map(([, id, name]) => [id, name]);
+    assert.deepEqual(branches, METHODS.map((key, i) => [`method-${i + 1}`, STRINGS[lang][`method.${key}`]]));
+  }
+});
+
 test('every simulator field exists in the form', () => {
   const names = new Set(all(pages.en, /<(?:input|select)[^>]*\sname="([^"]+)"/g));
   for (const key of Object.keys(FIELDS)) assert.ok(names.has(key), key);

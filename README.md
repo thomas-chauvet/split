@@ -62,6 +62,7 @@ Choices made where the brief left room:
 - **Both partners always show the same settings.** The brief hid three of them at a working rate of 100 %. A note now says that they have no effect at that rate, and the print shows them as "not used".
 - **Long explanations are folded.** The instructions for the site, the methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the four results, the research caution, the limits and the privacy text always stay visible.
 - **The checklist of numbers is not saved.** Its boxes have no name, are not in share links and are not printed.
+- **One diagram explains all four methods**, at the top of the methods section. The methods differ only in how they split, so a diagram for each would repeat the rest and suggest that tax depends on the method. It contains no figures and is always visible. The print leaves it out, like the rest of that section.
 - **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are shown to the centime. The print includes only the calculations that are open.
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
