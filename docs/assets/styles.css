@@ -126,14 +126,15 @@ button:hover { text-decoration: underline; }
 .partner-b .swatch, .person-b .swatch, .person-b .bar-fill { background: var(--b); }
 
 .people { display: grid; gap: 1rem; margin-top: 0.9rem; }
-/* The fixed value column keeps every bar on the same scale. */
-.person { display: grid; grid-template-columns: minmax(0, 1fr) var(--value-width, 10.75rem); gap: 0.1rem 0.75rem; align-items: center; }
+/* Paid and left side by side. Equal columns keep every bar on the same scale. */
+.person { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1rem; align-items: start; }
 .person p { margin: 0; }
 .person-name { grid-column: 1 / -1; font-weight: 600; }
-.person-left { font-size: 1.125rem; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figure-label { display: block; color: var(--muted); font-size: 0.875rem; }
+.figure strong { font-size: 1.25rem; font-weight: 650; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .person-detail { grid-column: 1 / -1; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .person-warning { grid-column: 1 / -1; color: var(--warn); font-size: 0.9375rem; font-weight: 550; }
-.bar { position: relative; height: 0.9rem; }
+.bar { position: relative; height: 0.9rem; margin-top: 0.25rem; }
 .bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 0 3px 3px 0; transition: width 150ms, left 150ms; }
 .is-negative .bar-fill { border-radius: 3px 0 0 3px; }
 .bar-zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink); }
@@ -279,10 +280,11 @@ main > section ul.sources { padding: 0; }
   main #comparison { margin-top: 4pt; }
   #comparison .row { display: grid; grid-template-columns: 44mm minmax(0, 1fr); gap: 5mm; padding: 4pt 0; break-inside: avoid; }
   #comparison .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin: 0; align-items: start; }
-  .person { --value-width: 33mm; }
-  .person-left { font-size: 9pt; }
+  .person { gap: 2pt 3mm; }
+  .figure-label { color: #000; font-size: 8pt; }
+  .figure strong { font-size: 10pt; }
   .person-warning { color: #000; font-size: 8pt; }
-  .bar { height: 8pt; }
+  .bar { height: 8pt; margin-top: 2pt; }
   .bar-zero { width: 0; border-left: 0.75pt solid #000; }
   .bar-fill { border: 0.75pt solid #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .swatch { border: 0.75pt solid #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }

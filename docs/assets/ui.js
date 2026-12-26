@@ -179,12 +179,18 @@ function renderBar(value, scale) {
   return bar;
 }
 
-function paymentText(partner, pays, income) {
-  if (whole(pays) < 0) {
-    return t('result.receives', { name: displayName(partner), amount: formatMoney(-pays) });
-  }
-  if (!(income > 0)) return t('result.pays', { amount: formatMoney(pays) });
-  return t('result.paysShare', { amount: formatMoney(pays), percent: formatNumber((pays / income) * 100) });
+/** One labelled amount, with an optional line under it. Paid and left use the same style, so neither is missed. */
+function renderFigure(label, amount, below) {
+  return element('div', 'figure', [
+    element('p', '', [element('span', 'figure-label', label), ' ', element('strong', '', formatMoney(amount))]),
+    ...(below ? [below] : []),
+  ]);
+}
+
+function renderPayment(pays, income) {
+  if (whole(pays) < 0) return renderFigure(t('result.receives'), -pays);
+  const share = income > 0 && t('result.share', { percent: formatNumber((pays / income) * 100) });
+  return renderFigure(t('result.pays'), pays, share && element('p', 'person-detail', share));
 }
 
 /** What happens to the part of the pension gap that is due to the home. Null when there is nothing to say. */
@@ -198,13 +204,10 @@ function renderPerson(partner, method, scale, gap) {
   const name = element('p', 'person-name', [element('span', 'swatch'), displayName(partner)]);
   const lines = [
     name,
-    renderBar(left, scale),
-    element('p', 'person-left', t('result.left', { amount: formatMoney(left) })),
+    renderPayment(method.pays[partner], shown[`${partner}.income`]),
+    renderFigure(t('result.left'), left, renderBar(left, scale)),
   ];
   if (whole(left) < 0) lines.push(element('p', 'person-warning', t('result.negative')));
-  lines.push(
-    element('p', 'person-detail', paymentText(partner, method.pays[partner], shown[`${partner}.income`])),
-  );
   const pension = pensionText(method.savings[partner], gap);
   if (pension) lines.push(element('p', 'person-detail', pension));
   return element('div', `person person-${partner}`, lines);

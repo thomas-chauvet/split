@@ -196,8 +196,9 @@ Also test that two zero incomes return `null`.
 - Update results immediately after a valid change.
 - Show method 5 and method 2 first, side by side on wide screens and stacked on phones. Show all five in a comparison below.
 - For each method show: what A pays, what B pays, the percentage of each income, what each has left, and pension savings per person.
-- Use horizontal bars for money left, with the value beside each bar. A and B keep the same colour everywhere and always have a text label.
-- Negative payment: write "B receives CHF 193" instead of a negative payment. Do not show a percentage.
+- Show the amount paid and the amount left side by side for each person, each with its label and in the same size and weight.
+- Use horizontal bars for money left, directly under that amount. A and B keep the same colour everywhere and always have a text label.
+- Negative payment: label the amount "Receives" (CHF 193) instead of showing a negative payment. Do not show a percentage.
 - Negative money left: show the negative amount with a text warning.
 - `balance < 0`: show "Shared costs exceed your combined income" above the results.
 - `balance >= 0` but pension savings exceed the balance: explain that the pension amount is not affordable at these values.
