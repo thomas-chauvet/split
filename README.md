@@ -1,8 +1,8 @@
 # split
 
-A small static website that helps a couple living in Switzerland compare five ways of sharing household costs when incomes and working rates differ. It is available in English and French.
+A small static website that helps a couple living in Switzerland compare four ways of sharing household costs when incomes and working rates differ. It is available in English and French.
 
-Plain HTML, CSS and JavaScript modules: no framework, no build step, no dependency. The full brief is in [SPEC.md](SPEC.md).
+Plain HTML, CSS and JavaScript modules: no framework, no build step, no dependency. The original brief is in [SPEC.md](SPEC.md), and later design documents are in `design/`. They stay out of `docs/`, which GitHub Pages publishes.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm test
 ```
 
 - `tests/explain.test.js`: every line of the calculations shown, recomputed and compared with the tool's result
-- `tests/calc.test.js`: the reference cases T1 to T7, the invariants and the worked examples
+- `tests/calc.test.js`: the reference cases T1 to T7 with and without the pension gap shared, the invariants and the worked examples
 - `tests/state.test.js`: input validation, the full-time estimate and share links, including hostile ones
 - `tests/parity.test.js`: both pages have the same structure, fields, sources and figures, and use no storage or network API
 
@@ -60,7 +60,7 @@ Choices made where the brief left room:
 - **At a working rate of 0 %**, the estimate field is emptied and results stay marked as outdated until it is filled in, unless the user had already entered a figure.
 - **Amounts may have up to two decimals**, with a point or a comma. `7,000` and `7.000` are rejected because they are ambiguous.
 - **Both partners always show the same settings.** The brief hid three of them at a working rate of 100 %. A note now says that they have no effect at that rate, and the print shows them as "not used".
-- **Long explanations are folded.** The methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the five results, the research caution, the limits and the privacy text always stay visible.
+- **Long explanations are folded.** The methods, both step-by-step parts, taxes and status, the studies and the sources open on demand, and links open the part they lead to. The form, the four results, the research caution, the limits and the privacy text always stay visible.
 - **Each method shows its full calculation**, line by line, with the figures in use (`docs/assets/explain.js`). Amounts there are shown to the centime. The print includes only the calculations that are open.
 - **Only the two percentages have sliders.** Amounts have ranges too wide for a useful slider.
 - **Errors appear after half a second, or on leaving the field**, so half-typed numbers are not flagged.
@@ -68,14 +68,17 @@ Choices made where the brief left room:
 - **All bars share one scale**, so lengths compare across methods.
 - **The status also highlights a column** in the marriage and cohabitation table.
 - **`hreflang` links are relative**, to keep the site address, which contains the account name, out of the files.
-- **The site shows all five methods equally and suggests none**, unlike the brief. They appear in order, 1 to 5, without highlighted methods.
-- **On narrow screens, the range of results across the five methods stays visible at the bottom of the form** and links to the full results.
-- **The pension gap and method 5 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
+- **The site shows all methods equally and suggests none**, unlike the brief. They appear in order, 1 to 4, without highlighted methods.
+- **One checkbox makes every method count the 2nd pillar gap, or none.** The brief counted it only in its methods 4 and 5, which mixed how costs are split with whether the pension is covered. The brief's method 4, "Proportional + pension", was removed because it equals method 2 with the box ticked. The brief's method 5 is now method 4. The box is unticked by default, because the example gap is not the user's figure.
+- **The pension gap is not counted for married couples.** A divorce in principle splits the 2nd pillar built up during the marriage, so the loss is already shared. The checkbox and the gap fields are hidden, and a note explains why. Returning to "Cohabiting" restores them.
+- **Links created before the checkbox no longer load.** They show the example figures and a message.
+- **On narrow screens, the range of results across the four methods stays visible at the bottom of the form** and links to the full results.
+- **The pension gap and method 4 are explained with worked examples**, beyond the content in the brief. They use the default figures, and a test checks their results. If the defaults change, update both pages.
 - **The pension explanation adds two official sources**, S13 and S14.
 - **The sources were checked in December 2026, and some content now differs from the brief.** The Geneva tax example and its source were removed, because Geneva's own page appears to contradict it. Later sources moved up one number, so S7 to S13 in the brief are S6 to S12 on the site. Child maintenance, child-raising credits and the cohabitation agreement were reworded to match their sources. The Civil Code link now goes to the official publication.
 - **Figures that could not be confirmed were removed from the research table**, keeping the general findings: the separation rates and study design of S2, the 71 % and the "with children" sample of S4, and the dropout rates and "first marriages" sample of S1.
-- **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero.
+- **Results say when a method leaves a pension gap uncovered**, instead of showing pension savings of zero. They do so for cohabiting couples only.
 
 ### Known behaviour of the formulas
 
-When shared costs, or costs plus pension savings, exceed the combined income, there is a deficit to divide instead of money. Methods 2, 4 and 5 divide it with the same proportions, so method 5 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, and the page shows a warning.
+When shared costs, or costs plus pension savings, exceed the combined income, there is a deficit to divide instead of money. Methods 2 and 4 divide it with the same proportions, so method 4 gives a larger share of the deficit to a partner who gave up income for the home. The formula follows the brief, and the page shows a warning.

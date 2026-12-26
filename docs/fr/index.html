@@ -256,7 +256,7 @@
             <p id="pension-married" class="small" hidden>Pour les couples mariés, le 2e pilier accumulé pendant le mariage est en principe partagé à parts égales en cas de divorce. Il n'est donc pas compté ici. Le temps partiel réduit quand même votre prévoyance totale. Source&nbsp;: <a href="#s8">S8</a>.</p>
             <p id="totals"></p>
             <p class="small">Les barres montrent l'argent qui reste à chacun.</p>
-            <p id="calc-note" class="small">Chaque méthode a un volet avec son calcul complet, fait avec vos chiffres. Modifiez un chiffre dans le formulaire et chaque étape s'actualise. Vérifiez d'abord la part consacrée au foyer et la perte de prévoyance, utilisées dans les méthodes 4 et 5, puis le revenu à 100&nbsp;%, une estimation utilisée dans la méthode 5.</p>
+            <p id="calc-note" class="small">Chaque méthode a un volet avec son calcul complet, fait avec vos chiffres. Modifiez un chiffre dans le formulaire et chaque étape s'actualise. Vérifiez d'abord la part consacrée au foyer, le revenu à 100&nbsp;%, une estimation utilisée dans la méthode 4, et la perte de prévoyance si vous la partagez.</p>
             <ol id="comparison"></ol>
           </div>
           <div id="actions">
@@ -329,6 +329,7 @@
       <details class="fold" id="pension">
         <summary><h3>La perte de prévoyance, étape par étape</h3></summary>
         <p><strong>La perte de prévoyance est l'argent qui n'est plus versé pour la retraite d'une personne parce qu'elle travaille à temps partiel.</strong> Elle s'ajoute au salaire perdu et se fait surtout sentir à la retraite.</p>
+        <p>La case au-dessus des résultats concerne les couples en concubinage. Pour les couples mariés, un divorce partage en principe le 2e pilier accumulé pendant le mariage, ce qui répartit la perte. Source&nbsp;: <a href="#s8">S8</a>.</p>
         <ul>
           <li>L'employé et l'employeur cotisent tous deux à la prévoyance professionnelle (2e pilier). L'employeur paie au moins la moitié. Avec un salaire plus bas, les deux versent moins. Source&nbsp;: <a href="#s14">S14</a>.</li>
           <li>Les cotisations baissent souvent plus vite que le salaire. Un montant fixe est d'abord déduit du salaire, et la loi ne le réduit pas en cas de temps partiel. Certaines caisses de pension le font. Source&nbsp;: <a href="#s13">S13</a>.</li>
@@ -354,25 +355,26 @@
             <p class="flow-title">Les deux revenus ensemble&nbsp;: CHF&nbsp;10&nbsp;600</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-costs" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="3.77" height="8"/><rect class="fill-rest" x="69.81" width="30.19" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-costs" aria-hidden="true"></span>Charges communes CHF&nbsp;7&nbsp;000</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>Prévoyance de B CHF&nbsp;400</span> <span class="key"><span class="swatch fill-rest" aria-hidden="true"></span>Reste à répartir CHF&nbsp;3&nbsp;200</span></p>
-            <p>Les méthodes 4 et 5 font cela. Le couple place les CHF&nbsp;400 dans une épargne pour la retraite de B.</p>
+            <p>Quand la case est cochée, toutes les méthodes font cela. Le couple place les CHF&nbsp;400 dans une épargne pour la retraite de B.</p>
           </li>
           <li>
             <h4>Voir qui supporte la perte</h4>
-            <p class="flow-title">Méthodes 1, 2 et 3&nbsp;: rien n'est mis de côté</p>
+            <p class="flow-title">Case non cochée&nbsp;: rien n'est mis de côté</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="gap" x="0" width="100" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch gap" aria-hidden="true"></span>B perd CHF&nbsp;400</span></p>
-            <p class="flow-title">Méthode 4&nbsp;: partage au prorata des revenus</p>
+            <p class="flow-title">Case cochée, méthode 2&nbsp;: partage au prorata des revenus</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="66.04" height="8"/><rect class="fill-b" x="66.04" width="33.96" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A paie CHF&nbsp;264</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B paie CHF&nbsp;136</span></p>
-            <p class="flow-title">Méthode 5&nbsp;: le revenu abandonné pour le foyer compte aussi</p>
+            <p class="flow-title">Case cochée, méthode 4&nbsp;: le revenu abandonné pour le foyer compte aussi</p>
             <svg class="flow" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fill-a" x="0" width="53.85" height="8"/><rect class="fill-b" x="53.85" width="46.15" height="8"/></svg>
             <p class="keys"><span class="key"><span class="swatch fill-a" aria-hidden="true"></span>A paie CHF&nbsp;215</span> <span class="key"><span class="swatch fill-b" aria-hidden="true"></span>B paie CHF&nbsp;185</span></p>
+            <p>Les méthodes 1 et 3 la partagent à parts égales&nbsp;: CHF&nbsp;200 chacun.</p>
           </li>
         </ol>
       </details>
       <details class="fold" id="method-4-steps">
         <summary><h3>La méthode 4, étape par étape</h3></summary>
-        <p>La méthode 4 compte le revenu abandonné pour le foyer comme s'il avait été gagné. L'exemple est le même.</p>
+        <p>La méthode 4 compte le revenu abandonné pour le foyer comme s'il avait été gagné. L'exemple est le même, avec la case du 2e pilier cochée.</p>
         <ol class="steps">
           <li>
             <h4>Calculer le revenu que B abandonne pour le foyer</h4>
